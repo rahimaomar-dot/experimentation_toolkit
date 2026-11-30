@@ -71,7 +71,21 @@ Illustrations sit beside the text on wide screens and above it on phones. They a
 <figure class="plate" aria-hidden="true"><img src="assets/img/<page>.webp" alt="" width="1000" height="1414" decoding="async"></figure>
 ```
 
-Set `width` and `height` to the image's real size so the page does not jump while loading. The home page and the RCT page currently use `<figure class="plate plate--plain">`; swap in the line above when artwork is ready.
+Set `width` and `height` to the image's real size so the page does not jump while loading.
+
+Current illustrations:
+
+| Page | File | Artwork |
+| --- | --- | --- |
+| Home | home.webp | Wave with spray |
+| Mini A/B test | ab.webp | Rolling waves |
+| Retrospective | retrospective.webp | Watercolour wave |
+| Qualitative | qualitative.webp | Great wave |
+| Pre-pilot | pre-pilot.webp | Hills reflected in still water |
+| Full pilot | full-pilot.webp | Whale shark |
+| Phase-in | phase-in.webp | Humpback whale |
+| Cluster RCT | rct.webp | Sea turtle |
+| Protocols | protocols.webp | School of fish |
 
 ## Numbers that must stay consistent
 

@@ -47,13 +47,13 @@ The site is 13 hand-editable HTML files that share one stylesheet and one script
 </html>
 ```
 
-Pages without an illustration (dictionary, tools, references, 404) use `<div class="prose">` directly inside `<main>`, with no grid and no plate. The home page and the RCT page use an empty `<figure class="plate plate--plain">`, which shows the palette gradient with no artwork.
+Pages without an illustration (dictionary, tools, references, 404) use `<div class="prose">` directly inside `<main>`, with no grid and no plate. If a page needs the plate layout before its artwork is ready, use an empty `<figure class="plate plate--plain" aria-hidden="true"></figure>`, which shows the palette gradient.
 
 ## Page inventory
 
 | File | `data-page` | Nav item marked current | Study rail | Illustration |
 | --- | --- | --- | --- | --- |
-| index.html | `home` | Home | no | gradient only (`plate--plain`) |
+| index.html | `home` | Home | no | assets/img/home.webp |
 | dictionary.html | `dictionary` | Dictionary | no | none |
 | ab-test.html | `ab` | Studies | yes | assets/img/ab.webp |
 | retrospective.html | `retrospective` | Studies | yes | assets/img/retrospective.webp |
@@ -61,7 +61,7 @@ Pages without an illustration (dictionary, tools, references, 404) use `<div cla
 | pre-pilot.html | `pre-pilot` | Studies | yes | assets/img/pre-pilot.webp |
 | full-pilot.html | `full-pilot` | Studies | yes | assets/img/full-pilot.webp |
 | phase-in.html | `phase-in` | Studies | yes | assets/img/phase-in.webp |
-| rct.html | `rct` | Studies | yes | gradient only (`plate--plain`) |
+| rct.html | `rct` | Studies | yes | assets/img/rct.webp |
 | protocols.html | `protocols` | Protocols | no | assets/img/protocols.webp |
 | tools.html | `tools` | Tools | no | none |
 | references.html | `references` | References | no | none |
