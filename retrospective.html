@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retrospective analysis | Taleemabad Experimentation Toolkit</title>
+<meta name="description" content="How to learn from data you already have: difference-in-differences, time series, matching and more.">
+<meta name="theme-color" content="#0d225f">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+</head>
+<body data-page="retrospective">
+<!-- SHARED BLOCK: skip link + header. Identical on every page except aria-current on the active nav link. See docs/ARCHITECTURE.md -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Taleemabad <span>Experimentation Toolkit</span></a>
+    <nav class="site-nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="index.html#studies" aria-current="true">Studies</a></li><li><a href="dictionary.html">Dictionary</a></li><li><a href="protocols.html">Protocols</a></li><li><a href="tools.html">Tools</a></li><li><a href="references.html">References</a></li></ul></nav>
+    <button type="button" class="sound-toggle" aria-pressed="false">Sound off</button>
+  </div>
+</header>
+<!-- END SHARED BLOCK: header -->
+<!-- SHARED BLOCK: study rail. Same on all 7 study pages; aria-current marks this page. -->
+<nav class="study-rail" aria-label="Study types, quickest to longest"><div class="wrap"><ol><li><a href="ab-test.html">Mini A/B test</a></li><li><a href="retrospective.html" aria-current="page">Retrospective analysis</a></li><li><a href="qualitative.html">Qualitative study</a></li><li><a href="pre-pilot.html">Pre-pilot</a></li><li><a href="full-pilot.html">Full pilot</a></li><li><a href="phase-in.html">Phase-in study</a></li><li><a href="rct.html">Cluster RCT</a></li></ol></div></nav>
+<!-- PAGE CONTENT: unique to this page -->
+<main id="main" class="wrap">
+<div class="page-grid"><article class="prose">
+<p class="eyebrow">Study type 2</p>
+<h1>Retrospective analysis</h1>
+<p class="lede">Use it when the programme already happened, or random assignment was not possible, and good records already exist: app logs, attendance, enrolment and past test scores. These studies look back to find patterns and, with care, estimate effects.</p>
+<dl class="facts"><div><dt>Minimum</dt><dd>4 weeks</dd></div><div><dt>Recommended</dt><dd>8 to 12 weeks</dd></div><div><dt>Typical size</dt><dd>Existing records</dd></div><div><dt>Best indicator</dt><dd>Any tier</dd></div></dl>
+<div class="note"><p><strong>The big warning.</strong> Keen teachers use the app more, and keen teachers also teach better. A simple comparison of users and non-users mixes these together. Each method below handles the problem under a different assumption. Write that assumption down in one sentence. <span class="cite">(Shadish, Cook and Campbell, 2002)</span></p></div>
+<h2>Methods</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Retrospective methods"><table>
+<thead><tr><th scope="col">Method</th><th scope="col">Plain idea</th><th scope="col">Key assumption</th><th scope="col">Minimum data</th></tr></thead>
+<tbody>
+<tr><th scope="row">Descriptive trends</th><td>Track a number over time and across groups</td><td>None about cause; do not claim cause</td><td>Any clean series</td></tr>
+<tr><th scope="row">Difference-in-differences</th><td>Compare the change in programme schools with the change in other schools</td><td>Without the programme, both groups would have moved in parallel</td><td>2 rounds before and 1 after</td></tr>
+<tr><th scope="row">Interrupted time series</th><td>Look for a break in a long series at the start date</td><td>Nothing else changed at that date</td><td>3 points before and 3 after; more is better</td></tr>
+<tr><th scope="row">Regression discontinuity</th><td>Compare schools just above and just below a cutoff, such as enrolment above 200</td><td>Schools near the cutoff are alike</td><td>Many schools near the cutoff</td></tr>
+<tr><th scope="row">Matching</th><td>Pair each programme school with a similar non-programme school</td><td>Every difference that matters is measured</td><td>Rich baseline data</td></tr>
+<tr><th scope="row">Synthetic control</th><td>Build a weighted mix of districts that tracks the treated district before the programme</td><td>The mix would have kept tracking it</td><td>Long series, many units</td></tr>
+</tbody></table></div>
+<h2>Steps</h2>
+<ol>
+<li>Write the question and pick the method before looking at outcomes.</li>
+<li>Check data quality: missing weeks, duplicated schools, changes in how data were recorded.</li>
+<li>Show the before-period. For difference-in-differences, plot both groups' trends before the start. If they were not moving together, say so.</li>
+<li>Run the main analysis and at least two checks, such as a different comparison group or a fake start date.</li>
+<li>Write the result with its limits. Where the method cannot show cause, write: "This shows an association. It does not prove cause."</li>
+</ol>
+<h2>How it helps other studies</h2>
+<p>Past data give the SD, the ICC and the baseline-to-endline link needed to power a new trial. Andrabi, Das, Khwaja and Zajonc (2011) used Pakistani school data to show how strongly past scores predict later ones, which is exactly what a planner needs.</p>
+<h2>Sources for this page</h2><ul class="refs"><li>Goodman-Bacon, A. (2021). Difference-in-differences with variation in treatment timing. <em>Journal of Econometrics</em>. <a href="https://doi.org/10.1016/j.jeconom.2021.03.014" rel="noopener">doi.org/10.1016/j.jeconom.2021.03.014</a></li><li>Callaway, B., and Sant'Anna, P. H. C. (2021). Difference-in-differences with multiple time periods. <em>Journal of Econometrics</em>. <a href="https://doi.org/10.1016/j.jeconom.2020.12.001" rel="noopener">doi.org/10.1016/j.jeconom.2020.12.001</a></li><li>Lopez Bernal, J., Cummins, S., and Gasparrini, A. (2017). Interrupted time series regression: a tutorial. <em>International Journal of Epidemiology</em>. <a href="https://doi.org/10.1093/ije/dyw098" rel="noopener">doi.org/10.1093/ije/dyw098</a></li><li>Imbens, G. W., and Lemieux, T. (2008). Regression discontinuity designs: A guide to practice. <em>Journal of Econometrics</em>. <a href="https://doi.org/10.1016/j.jeconom.2007.05.001" rel="noopener">doi.org/10.1016/j.jeconom.2007.05.001</a></li><li>Rosenbaum, P. R., and Rubin, D. B. (1983). The central role of the propensity score in observational studies. <em>Biometrika</em>. <a href="https://doi.org/10.1093/biomet/70.1.41" rel="noopener">doi.org/10.1093/biomet/70.1.41</a></li><li>Abadie, A., Diamond, A., and Hainmueller, J. (2010). Synthetic control methods. <em>Journal of the American Statistical Association</em>. <a href="https://doi.org/10.1198/jasa.2009.ap08746" rel="noopener">doi.org/10.1198/jasa.2009.ap08746</a></li><li>Andrabi, T., Das, J., Khwaja, A. I., and Zajonc, T. (2011). Do value-added estimates add value? <em>AEJ: Applied Economics</em>. <a href="https://doi.org/10.1257/app.3.3.29" rel="noopener">doi.org/10.1257/app.3.3.29</a></li></ul><nav class="pager" aria-label="Previous and next"><a href="ab-test.html">Previous<span>Mini A/B test</span></a><a class="next" href="qualitative.html">Next<span>Qualitative study</span></a></nav></article><figure class="plate" aria-hidden="true"><img src="assets/img/retrospective.webp" alt="" width="1000" height="1414" decoding="async"></figure></div>
+</main>
+<!-- END PAGE CONTENT -->
+<!-- SHARED BLOCK: footer. Identical on every page. -->
+<div class="surface-band" aria-hidden="true"></div>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="foot-title">Taleemabad Experimentation Toolkit</p>
+      <p>A step-by-step guide for anyone starting a study at Taleemabad. Every rule is backed by published research; see <a href="references.html">References</a>.</p>
+    </div>
+    <p><a href="dictionary.html">Dictionary</a> &middot; <a href="protocols.html">Protocols</a> &middot; <a href="tools.html">Tools</a></p>
+  </div>
+</footer>
+<!-- END SHARED BLOCK: footer -->
+</body>
+</html>

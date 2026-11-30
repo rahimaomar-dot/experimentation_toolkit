@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cluster RCT | Taleemabad Experimentation Toolkit</title>
+<meta name="description" content="How to design, power and run a two to three year cluster randomised trial in schools.">
+<meta name="theme-color" content="#0d225f">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+</head>
+<body data-page="rct">
+<!-- SHARED BLOCK: skip link + header. Identical on every page except aria-current on the active nav link. See docs/ARCHITECTURE.md -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Taleemabad <span>Experimentation Toolkit</span></a>
+    <nav class="site-nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="index.html#studies" aria-current="true">Studies</a></li><li><a href="dictionary.html">Dictionary</a></li><li><a href="protocols.html">Protocols</a></li><li><a href="tools.html">Tools</a></li><li><a href="references.html">References</a></li></ul></nav>
+    <button type="button" class="sound-toggle" aria-pressed="false">Sound off</button>
+  </div>
+</header>
+<!-- END SHARED BLOCK: header -->
+<!-- SHARED BLOCK: study rail. Same on all 7 study pages; aria-current marks this page. -->
+<nav class="study-rail" aria-label="Study types, quickest to longest"><div class="wrap"><ol><li><a href="ab-test.html">Mini A/B test</a></li><li><a href="retrospective.html">Retrospective analysis</a></li><li><a href="qualitative.html">Qualitative study</a></li><li><a href="pre-pilot.html">Pre-pilot</a></li><li><a href="full-pilot.html">Full pilot</a></li><li><a href="phase-in.html">Phase-in study</a></li><li><a href="rct.html" aria-current="page">Cluster RCT</a></li></ol></div></nav>
+<!-- PAGE CONTENT: unique to this page -->
+<main id="main" class="wrap">
+<div class="page-grid"><article class="prose">
+<p class="eyebrow">Study type 7</p>
+<h1>Cluster RCT of two to three years</h1>
+<p class="lede">Use it when a decision maker needs to know whether a programme improves learning, by how much, for whom, and whether the gain lasts. This is the strongest design and the most expensive.</p>
+<dl class="facts"><div><dt>Minimum</dt><dd>1 academic year</dd></div><div><dt>Recommended</dt><dd>2 to 3 years plus follow-up</dd></div><div><dt>Typical size</dt><dd>60 to 200 schools</dd></div><div><dt>Best indicator</dt><dd>Gold</dd></div></dl>
+<h2>Why it needs years</h2>
+<ul>
+<li>Learning changes slowly. A single term rarely shows the full effect on test scores.</li>
+<li>Effects can fade. In India, learning gains from remedial and computer-assisted programmes shrank sharply a year after they ended. <span class="cite">(Banerjee, Cole, Duflo and Linden, 2007)</span> Fade-out is common across many programmes. <span class="cite">(Bailey et al., 2017)</span> Only a follow-up test shows how much of the gain stays.</li>
+<li>Systems take time to adjust. Teacher habits, school management and parent behaviour shift over terms, not weeks.</li>
+</ul>
+<h2>How many schools?</h2>
+<p>Goal: detect a 0.20 SD gain in reading. Assume an ICC of 0.2, 20 students tested per school, an even split, 80 percent power, and a baseline test that explains half the school-level and 40 percent of the student-level spread.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Schools needed"><table>
+<thead><tr><th scope="col">Scenario</th><th scope="col" class="num">Schools needed, before drop-out buffer</th></tr></thead>
+<tbody>
+<tr><th scope="row">With a baseline test</th><td class="num">about 98</td></tr>
+<tr><th scope="row">Without a baseline test</th><td class="num">about 188</td></tr>
+<tr><th scope="row">With a baseline test, aiming for 0.25 SD</th><td class="num">about 62</td></tr>
+</tbody></table></div>
+<p>The baseline test roughly halves the number of schools. Add 10 percent for schools that leave.</p>
+<p><a class="btn btn--primary" href="tools.html?schools=98&amp;per-school=20&amp;icc=0.2&amp;r2-school=0.5&amp;r2-student=0.4&amp;target=0.2#calculator">Open these numbers in the calculator</a></p>
+<h2>Protocol</h2>
+<ol>
+<li><strong>Write the question and the theory of change:</strong> what changes, for whom, through what steps.</li>
+<li><strong>Choose the unit.</strong> Usually the school. Use clusters of nearby schools if teachers move between schools or markets link them, as Andrabi, Das and Khwaja (2017) did by randomising whole villages in Punjab.</li>
+<li><strong>Power the study</strong> with the <a href="tools.html#calculator">calculator</a>. Record every assumption.</li>
+<li><strong>Register the study and write a pre-analysis plan</strong> before endline data arrive (see <a href="protocols.html#transparency">Transparency</a>).</li>
+<li><strong>Collect baseline data</strong> before the programme starts and before anyone knows their arm.</li>
+<li><strong>Balance and randomise</strong> by region and other blocks (see <a href="protocols.html#balance">Balancing arms</a>). Keep the randomisation code and seed.</li>
+<li><strong>Deliver and track fidelity</strong> in both arms every term. <span class="cite">(Moore et al., 2015)</span></li>
+<li><strong>Midline</strong> at the end of Year 1: a learning test plus process checks.</li>
+<li><strong>Endline</strong> at the end of the programme, with the same test form, linked to the baseline.</li>
+<li><strong>Follow-up</strong> 6 to 12 months later to measure lasting effects.</li>
+<li><strong>Analyse as planned:</strong> compare everyone as randomised, adjust for baseline, account for clustering, handle attrition, and correct for multiple outcomes. <span class="cite">(Athey and Imbens, 2017; Anderson, 2008)</span></li>
+<li><strong>Report</strong> with CONSORT for cluster trials and social interventions. <span class="cite">(Campbell et al., 2012; Montgomery et al., 2018)</span></li>
+</ol>
+<h2>Risks over long trials</h2>
+<ul>
+<li><strong>Staff turnover:</strong> head teachers and teachers move. Track movement and keep each teacher's original arm in the analysis.</li>
+<li><strong>Policy changes:</strong> a new government scheme may reach both arms. Record it with dates.</li>
+<li><strong>Spillover over time:</strong> teachers meet at cluster trainings. Do not mix arms in the same training groups.</li>
+<li><strong>Losing children:</strong> students change schools or drop out. Follow them where you can and report attrition by arm.</li>
+</ul>
+<h2>Sources for this page</h2><ul class="refs"><li>Bloom, H. S., Richburg-Hayes, L., and Black, A. R. (2007). Using covariates to improve precision for studies that randomize schools. <em>Educational Evaluation and Policy Analysis</em>. <a href="https://doi.org/10.3102/0162373707299550" rel="noopener">doi.org/10.3102/0162373707299550</a></li><li>Banerjee, A. V., Cole, S., Duflo, E., and Linden, L. (2007). Remedying education. <em>Quarterly Journal of Economics</em>. <a href="https://doi.org/10.1162/qjec.122.3.1235" rel="noopener">doi.org/10.1162/qjec.122.3.1235</a></li><li>Bailey, D., et al. (2017). Persistence and fadeout in the impacts of child and adolescent interventions. <em>Journal of Research on Educational Effectiveness</em>. <a href="https://doi.org/10.1080/19345747.2016.1232459" rel="noopener">doi.org/10.1080/19345747.2016.1232459</a></li><li>Andrabi, T., Das, J., and Khwaja, A. I. (2017). Report cards. <em>American Economic Review</em>. <a href="https://doi.org/10.1257/aer.20140774" rel="noopener">doi.org/10.1257/aer.20140774</a></li><li>Athey, S., and Imbens, G. W. (2017). The econometrics of randomized experiments. <em>Handbook of Economic Field Experiments</em>. <a href="https://doi.org/10.1016/bs.hefe.2016.10.003" rel="noopener">doi.org/10.1016/bs.hefe.2016.10.003</a></li><li>Campbell, M. K., et al. (2012). CONSORT 2010 statement: extension to cluster randomised trials. <em>BMJ</em>. <a href="https://doi.org/10.1136/bmj.e5661" rel="noopener">doi.org/10.1136/bmj.e5661</a></li></ul><nav class="pager" aria-label="Previous and next"><a href="phase-in.html">Previous<span>Phase-in study</span></a><a class="next" href="protocols.html">Next<span>Shared protocols</span></a></nav></article><figure class="plate plate--plain" aria-hidden="true"></figure></div>
+</main>
+<!-- END PAGE CONTENT -->
+<!-- SHARED BLOCK: footer. Identical on every page. -->
+<div class="surface-band" aria-hidden="true"></div>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="foot-title">Taleemabad Experimentation Toolkit</p>
+      <p>A step-by-step guide for anyone starting a study at Taleemabad. Every rule is backed by published research; see <a href="references.html">References</a>.</p>
+    </div>
+    <p><a href="dictionary.html">Dictionary</a> &middot; <a href="protocols.html">Protocols</a> &middot; <a href="tools.html">Tools</a></p>
+  </div>
+</footer>
+<!-- END SHARED BLOCK: footer -->
+</body>
+</html>

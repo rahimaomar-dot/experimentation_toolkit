@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full pilot | Taleemabad Experimentation Toolkit</title>
+<meta name="description" content="How to run a one-term pilot that tests feasibility and sets up a full trial.">
+<meta name="theme-color" content="#0d225f">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+</head>
+<body data-page="full-pilot">
+<!-- SHARED BLOCK: skip link + header. Identical on every page except aria-current on the active nav link. See docs/ARCHITECTURE.md -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Taleemabad <span>Experimentation Toolkit</span></a>
+    <nav class="site-nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="index.html#studies" aria-current="true">Studies</a></li><li><a href="dictionary.html">Dictionary</a></li><li><a href="protocols.html">Protocols</a></li><li><a href="tools.html">Tools</a></li><li><a href="references.html">References</a></li></ul></nav>
+    <button type="button" class="sound-toggle" aria-pressed="false">Sound off</button>
+  </div>
+</header>
+<!-- END SHARED BLOCK: header -->
+<!-- SHARED BLOCK: study rail. Same on all 7 study pages; aria-current marks this page. -->
+<nav class="study-rail" aria-label="Study types, quickest to longest"><div class="wrap"><ol><li><a href="ab-test.html">Mini A/B test</a></li><li><a href="retrospective.html">Retrospective analysis</a></li><li><a href="qualitative.html">Qualitative study</a></li><li><a href="pre-pilot.html">Pre-pilot</a></li><li><a href="full-pilot.html" aria-current="page">Full pilot</a></li><li><a href="phase-in.html">Phase-in study</a></li><li><a href="rct.html">Cluster RCT</a></li></ol></div></nav>
+<!-- PAGE CONTENT: unique to this page -->
+<main id="main" class="wrap">
+<div class="page-grid"><article class="prose">
+<p class="eyebrow">Study type 5</p>
+<h1>Full pilot</h1>
+<p class="lede">A full pilot asks whether the programme runs at a larger scale and looks promising enough for a full trial. If you can randomise, it becomes a rehearsal of the trial itself. <span class="cite">(Eldridge et al., 2016)</span></p>
+<dl class="facts"><div><dt>Minimum</dt><dd>1 school term</dd></div><div><dt>Recommended</dt><dd>1 term plus baseline and endline</dd></div><div><dt>Typical size</dt><dd>10 to 20 schools per arm</dd></div><div><dt>Best indicator</dt><dd>Silver, gold if possible</dd></div></dl>
+<h2>What it measures</h2>
+<ul>
+<li><strong>Recruitment:</strong> how many schools agree to join.</li>
+<li><strong>Retention:</strong> how many students and teachers are still there at endline.</li>
+<li><strong>Fidelity:</strong> how much of the programme is delivered as planned. <span class="cite">(Carroll et al., 2007)</span></li>
+<li><strong>Numbers for powering:</strong> the outcome's SD, the ICC, and how well the baseline predicts the endline.</li>
+<li><strong>Cost</strong> per school and per student.</li>
+</ul>
+<p>Published guidance suggests roughly 10 to 75 units per arm for a pilot, more when the expected main effect is small. <span class="cite">(Whitehead et al., 2016; Julious, 2005)</span></p>
+<h2>Traffic-light rules, written in advance</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Progression rules"><table>
+<thead><tr><th scope="col">Light</th><th scope="col">Example rule</th><th scope="col">Action</th></tr></thead>
+<tbody>
+<tr><td><span class="chip chip--good">Green</span></td><td>At least 85% of students tested at endline in both arms, and teachers use the programme in at least 70% of weeks</td><td>Go to a full trial</td></tr>
+<tr><td><span class="chip chip--warn">Amber</span></td><td>One rule missed by a small margin</td><td>Go, with named changes</td></tr>
+<tr><td><span class="chip chip--bad">Red</span></td><td>Several rules missed</td><td>Stop or redesign</td></tr>
+</tbody></table></div>
+<h2>From pilot to scale</h2>
+<p>Results often shrink when a programme grows, because the people delivering it change, the schools change, or the support thins out. <span class="cite">(Al-Ubaydli, List and Suskind, 2017; Banerjee et al., 2017)</span> Pilot with the delivery model you plan to scale. If government staff will deliver it at scale, pilot it through government staff.</p>
+<h2>Sources for this page</h2><ul class="refs"><li>Eldridge, S. M., et al. (2016). CONSORT 2010 statement: extension to randomised pilot and feasibility trials. <em>BMJ</em>. <a href="https://doi.org/10.1136/bmj.i5239" rel="noopener">doi.org/10.1136/bmj.i5239</a></li><li>Whitehead, A. L., et al. (2016). Estimating the sample size for a pilot randomised trial. <em>Statistical Methods in Medical Research</em>. <a href="https://doi.org/10.1177/0962280215588241" rel="noopener">doi.org/10.1177/0962280215588241</a></li><li>Julious, S. A. (2005). Sample size of 12 per group rule of thumb for a pilot study. <em>Pharmaceutical Statistics</em>. <a href="https://doi.org/10.1002/pst.185" rel="noopener">doi.org/10.1002/pst.185</a></li><li>Banerjee, A., et al. (2017). From proof of concept to scalable policies. <em>Journal of Economic Perspectives</em>. <a href="https://doi.org/10.1257/jep.31.4.73" rel="noopener">doi.org/10.1257/jep.31.4.73</a></li><li>Al-Ubaydli, O., List, J. A., and Suskind, D. L. (2017). Threats to the scalability of experimental results. <em>American Economic Review</em>. <a href="https://doi.org/10.1257/aer.p20171115" rel="noopener">doi.org/10.1257/aer.p20171115</a></li></ul><nav class="pager" aria-label="Previous and next"><a href="pre-pilot.html">Previous<span>Pre-pilot</span></a><a class="next" href="phase-in.html">Next<span>Phase-in study</span></a></nav></article><figure class="plate" aria-hidden="true"><img src="assets/img/full-pilot.webp" alt="" width="1000" height="1414" decoding="async"></figure></div>
+</main>
+<!-- END PAGE CONTENT -->
+<!-- SHARED BLOCK: footer. Identical on every page. -->
+<div class="surface-band" aria-hidden="true"></div>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="foot-title">Taleemabad Experimentation Toolkit</p>
+      <p>A step-by-step guide for anyone starting a study at Taleemabad. Every rule is backed by published research; see <a href="references.html">References</a>.</p>
+    </div>
+    <p><a href="dictionary.html">Dictionary</a> &middot; <a href="protocols.html">Protocols</a> &middot; <a href="tools.html">Tools</a></p>
+  </div>
+</footer>
+<!-- END SHARED BLOCK: footer -->
+</body>
+</html>

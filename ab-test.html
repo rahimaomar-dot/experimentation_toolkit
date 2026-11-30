@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini A/B test | Taleemabad Experimentation Toolkit</title>
+<meta name="description" content="How to design a 4 to 10 week A/B test in schools, with golden, silver and bronze indicators.">
+<meta name="theme-color" content="#0d225f">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+</head>
+<body data-page="ab">
+<!-- SHARED BLOCK: skip link + header. Identical on every page except aria-current on the active nav link. See docs/ARCHITECTURE.md -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Taleemabad <span>Experimentation Toolkit</span></a>
+    <nav class="site-nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="index.html#studies" aria-current="true">Studies</a></li><li><a href="dictionary.html">Dictionary</a></li><li><a href="protocols.html">Protocols</a></li><li><a href="tools.html">Tools</a></li><li><a href="references.html">References</a></li></ul></nav>
+    <button type="button" class="sound-toggle" aria-pressed="false">Sound off</button>
+  </div>
+</header>
+<!-- END SHARED BLOCK: header -->
+<!-- SHARED BLOCK: study rail. Same on all 7 study pages; aria-current marks this page. -->
+<nav class="study-rail" aria-label="Study types, quickest to longest"><div class="wrap"><ol><li><a href="ab-test.html" aria-current="page">Mini A/B test</a></li><li><a href="retrospective.html">Retrospective analysis</a></li><li><a href="qualitative.html">Qualitative study</a></li><li><a href="pre-pilot.html">Pre-pilot</a></li><li><a href="full-pilot.html">Full pilot</a></li><li><a href="phase-in.html">Phase-in study</a></li><li><a href="rct.html">Cluster RCT</a></li></ol></div></nav>
+<!-- PAGE CONTENT: unique to this page -->
+<main id="main" class="wrap">
+<div class="page-grid"><article class="prose">
+<p class="eyebrow">Study type 1</p>
+<h1>Mini A/B test</h1>
+<p class="lede">Use an A/B test when a programme already runs and you want to know which version works better. An RCT asks whether a programme works at all; an A/B test asks how to make it work best. Both rely on random assignment. <span class="cite">(Angrist et al., 2024; Kohavi, Tang and Xu, 2020)</span></p>
+<dl class="facts"><div><dt>Minimum</dt><dd>4 weeks</dd></div><div><dt>Recommended</dt><dd>6 to 10 weeks</dd></div><div><dt>Typical size</dt><dd>1,000+ students or 40+ schools</dd></div><div><dt>Best indicator</dt><dd>Gold where possible</dd></div></dl>
+<h2>The 3Rs</h2>
+<ul>
+<li><strong>Rigorous:</strong> chance decides who gets A and who gets B.</li>
+<li><strong>Rapid:</strong> results arrive in time to change the programme.</li>
+<li><strong>Regular:</strong> tests follow one another so learning builds up. In Botswana, 12 back-to-back A/B tests on a phone tutoring programme made it cheaper and more effective. <span class="cite">(Angrist, Cullen and Magat, 2025)</span></li>
+</ul>
+
+<h2>Two kinds of tweak</h2>
+<ul>
+<li><strong>Cost-reducing:</strong> remove or simplify something and check that results hold. Example: phone mentoring for teachers in place of in-person visits.</li>
+<li><strong>Effectiveness-enhancing:</strong> add something cheap and check that results improve. Example: weekly reminders to parents to watch Slash Vid videos with their child.</li>
+</ul>
+
+<h2>Golden, silver and bronze indicators</h2>
+<p>The outcome you track must be fast enough to see within the test and meaningful enough to guide the next decision. "Golden" means the best short-cycle decision measure, which is not always the most important long-term outcome. Place each indicator on the theory of change: the closer to learning, the higher its tier. <span class="cite">(Youth Impact, 2025)</span></p>
+<div class="segmented" id="tier-buttons" role="group" aria-label="Indicator tier">
+<button type="button" data-tier="gold" aria-pressed="true">Gold</button>
+<button type="button" data-tier="silver" aria-pressed="false">Silver</button>
+<button type="button" data-tier="bronze" aria-pressed="false">Bronze</button>
+</div>
+<div id="tier-box" aria-live="polite"></div>
+<p>Choose the highest tier you can measure well inside the test window. When you use bronze, say so plainly in the write-up.</p>
+
+<h2>Fill in the design card</h2>
+<p class="dim">Every test starts with this one-page card, filled in before randomisation. The example values come from the Slash Vid proposal. Your answers are saved in this browser only.</p>
+<form class="panel form" id="design-card" autocomplete="off">
+<div class="field"><label for="card-q">Programme question</label><input id="card-q" value="Do weekly reminders to parents raise Slash Vid quiz completion?"></div>
+<div class="field"><label for="card-a">A: status quo</label><input id="card-a" value="Standard Slash Vid"></div>
+<div class="field"><label for="card-b">B: tweak</label><input id="card-b" value="Slash Vid plus weekly reminders to parents"></div>
+<div class="field"><label for="card-type">Type of test</label><select id="card-type"><option>Effectiveness-enhancing (add something)</option><option>Cost-reducing (remove or simplify)</option></select></div>
+<div class="field"><label for="card-outcome">Outcome and tier</label><input id="card-outcome" value="Quiz completion (bronze); ASER at endline (gold)"></div>
+<div class="field"><label for="card-unit">Unit of randomisation</label><select id="card-unit"><option>Student</option><option>Teacher</option><option>Classroom</option><option>School</option></select></div>
+<div class="field"><label for="card-who">Who delivers</label><select id="card-who"><option>Taleemabad directly</option><option>Government</option></select></div>
+<div class="field"><label for="card-sample">Sample and MDE</label><input id="card-sample" placeholder="For example: 2,200 students, MDE of 5 percentage points"></div>
+<div class="field"><label for="card-dates">Start and stop dates, fixed in advance</label><input id="card-dates" placeholder="For example: 1 February to 15 March"></div>
+<div class="field"><label for="card-rule">Decision rule</label><input id="card-rule" placeholder="What result will make us adopt B?"></div>
+<div class="row"><p id="card-progress" class="progress" aria-live="polite"></p><button type="button" id="card-reset">Clear my answers</button></div>
+</form>
+
+<h2>How many students?</h2>
+<div class="panel">
+<h3>Sample size for a yes or no outcome</h3>
+<div class="controls">
+<div class="control"><label for="ab-base">Current rate (A) <output id="ab-base-out" for="ab-base"></output></label><input type="range" id="ab-base" min="0.05" max="0.9" step="0.01" value="0.20"></div>
+<div class="control"><label for="ab-lift">Change worth detecting <output id="ab-lift-out" for="ab-lift"></output></label><input type="range" id="ab-lift" min="0.01" max="0.2" step="0.01" value="0.05"></div>
+</div>
+<div class="results" aria-live="polite">
+<div class="result"><div class="k">Per arm</div><div class="v" id="ab-n"></div><div class="s">students, 80% power, 5% significance</div></div>
+<div class="result"><div class="k">Total</div><div class="v" id="ab-total"></div><div class="s">add 10 to 20% for drop-out</div></div>
+<div class="result"><div class="k">Quick rule</div><div class="v" id="ab-rule"></div><div class="s">16 &times; p(1 &minus; p) &divide; d&sup2; per arm</div></div>
+</div>
+<p class="small dim">These numbers are for students randomised one by one. Randomising whole schools needs more, because of the <a href="dictionary.html#icc">ICC</a>. <span class="cite">(Kohavi et al., 2009)</span></p>
+</div>
+
+<h2>Timeline rules</h2>
+<ul>
+<li>Run whole weeks only, because school use differs by weekday.</li>
+<li>Do not start or end in exam weeks, Ramadan, Eid, winter break or summer vacation.</li>
+<li>Allow one to two weeks for the novelty of a new feature to fade before reading results.</li>
+<li>Fix the end date before you start. Checking results every day and stopping on a good day produces false wins. <span class="cite">(Johari et al., 2017)</span></li>
+</ul>
+
+<h2>Health checks while it runs</h2>
+<ul>
+<li><strong>Split check:</strong> if you planned a 50/50 split and got 58/42, something is broken in assignment or data. Fix it before reading outcomes. <span class="cite">(Fabijan et al., 2019)</span></li>
+<li><strong>Guardrails:</strong> track one or two things that must not get worse, such as teacher workload or app crashes.</li>
+<li><strong>Arms:</strong> start with two or three. Each extra arm splits the sample further. If you combine tweaks in one design, analyse every combination. <span class="cite">(Muralidharan, Romero and W&uuml;thrich, 2025)</span></li>
+</ul>
+<h2>Sources for this page</h2><ul class="refs"><li>Youth Impact (2025). <em>Iterative A/B Testing Toolkit</em>. <a href="https://www.youth-impact.org/insights/a-b-testing-toolkit" rel="noopener">youth-impact.org</a> </li><li>Angrist, N., Bergman, P., and Matsheng, M. (2022). Experimental evidence on learning using low-tech when school is out. <em>Nature Human Behaviour</em>. <a href="https://doi.org/10.1038/s41562-022-01381-z" rel="noopener">doi.org/10.1038/s41562-022-01381-z</a></li><li>Kohavi, R., Tang, D., and Xu, Y. (2020). <em>Trustworthy Online Controlled Experiments</em>. Cambridge University Press. <a href="https://doi.org/10.1017/9781108653985" rel="noopener">doi.org/10.1017/9781108653985</a></li><li>Deng, A., et al. (2013). Improving the sensitivity of online controlled experiments by utilizing pre-experiment data. <em>WSDM 2013</em>. <a href="https://doi.org/10.1145/2433396.2433413" rel="noopener">doi.org/10.1145/2433396.2433413</a></li><li>Johari, R., et al. (2017). Peeking at A/B tests. <em>KDD 2017</em>. <a href="https://doi.org/10.1145/3097983.3097992" rel="noopener">doi.org/10.1145/3097983.3097992</a></li><li>Fabijan, A., et al. (2019). Diagnosing sample ratio mismatch in online controlled experiments. <em>KDD 2019</em>. <a href="https://doi.org/10.1145/3292500.3330722" rel="noopener">doi.org/10.1145/3292500.3330722</a></li></ul><nav class="pager" aria-label="Previous and next"><a href="index.html#studies">Previous<span>All studies</span></a><a class="next" href="retrospective.html">Next<span>Retrospective analysis</span></a></nav></article><figure class="plate" aria-hidden="true"><img src="assets/img/ab.webp" alt="" width="1000" height="1348" decoding="async"></figure></div>
+</main>
+<!-- END PAGE CONTENT -->
+<!-- SHARED BLOCK: footer. Identical on every page. -->
+<div class="surface-band" aria-hidden="true"></div>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="foot-title">Taleemabad Experimentation Toolkit</p>
+      <p>A step-by-step guide for anyone starting a study at Taleemabad. Every rule is backed by published research; see <a href="references.html">References</a>.</p>
+    </div>
+    <p><a href="dictionary.html">Dictionary</a> &middot; <a href="protocols.html">Protocols</a> &middot; <a href="tools.html">Tools</a></p>
+  </div>
+</footer>
+<!-- END SHARED BLOCK: footer -->
+</body>
+</html>

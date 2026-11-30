@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared protocols | Taleemabad Experimentation Toolkit</title>
+<meta name="description" content="Ethics, clean arms, balanced arms, powering, transparency and reproducible storage for every study.">
+<meta name="theme-color" content="#0d225f">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+</head>
+<body data-page="protocols">
+<!-- SHARED BLOCK: skip link + header. Identical on every page except aria-current on the active nav link. See docs/ARCHITECTURE.md -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Taleemabad <span>Experimentation Toolkit</span></a>
+    <nav class="site-nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="index.html#studies">Studies</a></li><li><a href="dictionary.html">Dictionary</a></li><li><a href="protocols.html" aria-current="page">Protocols</a></li><li><a href="tools.html">Tools</a></li><li><a href="references.html">References</a></li></ul></nav>
+    <button type="button" class="sound-toggle" aria-pressed="false">Sound off</button>
+  </div>
+</header>
+<!-- END SHARED BLOCK: header -->
+
+<!-- PAGE CONTENT: unique to this page -->
+<main id="main" class="wrap">
+<div class="page-grid"><article class="prose">
+<p class="eyebrow">For every study</p>
+<h1>Shared protocols</h1>
+<p class="lede">Six protocols apply to every study. The study lead ticks each list before moving to the next stage. Ticks are saved in this browser only.</p>
+<nav aria-label="Protocols on this page"><ol>
+<li><a href="#ethics">Ethical data collection</a></li><li><a href="#clean">Keeping the arms clean</a></li><li><a href="#balance">Balancing arms</a></li>
+<li><a href="#power">Powering the study and setting the timeline</a></li><li><a href="#transparency">Transparency and no tampering</a></li><li><a href="#storage">Storing results so others can re-run them</a></li>
+</ol></nav>
+
+<h2 id="ethics">1. Ethical data collection</h2>
+<p>Three principles guide this protocol: respect for persons, doing good and avoiding harm, and fairness in who carries the burden and who gets the benefit. <span class="cite">(Belmont Report, 1979; Graham et al., 2013; Glennerster and Powers, 2016)</span></p>
+<p class="progress" aria-live="polite"></p><ul class="checklist"><li><input type="checkbox" id="eth-0"><label for="eth-0">Approval from an ethics review board where the partner or funder requires it, and permission from the education department.</label></li><li><input type="checkbox" id="eth-1"><label for="eth-1">Informed consent from head teachers and teachers; consent from a parent or guardian and simple spoken assent from each child who is tested or interviewed. Children may say no or stop at any time.</label></li><li><input type="checkbox" id="eth-2"><label for="eth-2">Consent forms and scripts in Urdu or the local language, read aloud where literacy is low.</label></li><li><input type="checkbox" id="eth-3"><label for="eth-3">Collect only the data the analysis plan needs.</label></li><li><input type="checkbox" id="eth-4"><label for="eth-4">Names, phone numbers and CNIC numbers removed from analysis files. The key that links IDs to names is locked separately, with two named people holding access.</label></li><li><input type="checkbox" id="eth-5"><label for="eth-5">Female enumerators for interviews with mothers and girls where that is the local norm.</label></li><li><input type="checkbox" id="eth-6"><label for="eth-6">A plan for what enumerators do if they see a child at risk.</label></li><li><input type="checkbox" id="eth-7"><label for="eth-7">Control schools keep everything they had before. Where possible, offer them the programme after the study.</label></li><li><input type="checkbox" id="eth-8"><label for="eth-8">Tests are short and set at the child's level, so no child feels they failed.</label></li></ul>
+
+<h2 id="clean">2. Keeping the arms clean</h2>
+<p>A clean arm receives only what its group was assigned. Leaks make the arms look alike and hide a real effect. <span class="cite">(Torgerson, 2001; Miguel and Kremer, 2004)</span></p>
+<p class="progress" aria-live="polite"></p><ul class="checklist"><li><input type="checkbox" id="cln-0"><label for="cln-0">Randomise at the level where leaks happen. If teachers in one school talk, randomise whole schools. If nearby schools share a cluster coordinator or training hub, randomise the whole cluster.</label></li><li><input type="checkbox" id="cln-1"><label for="cln-1">A coach or cluster coordinator serving treatment schools does not also serve control schools. If that is impossible, they follow written rules and their visits are tracked.</label></li><li><input type="checkbox" id="cln-2"><label for="cln-2">Separate trainings and WhatsApp groups for each arm.</label></li><li><input type="checkbox" id="cln-3"><label for="cln-3">For digital tools like Rumi or Slash Vid, features are switched on by account, and control access is checked weekly.</label></li><li><input type="checkbox" id="cln-4"><label for="cln-4">Data collectors and assessors do not know which arm a school is in. (Schulz and Grimes, 2002)</label></li><li><input type="checkbox" id="cln-5"><label for="cln-5">Same test, same timing, same assessors and same instructions in both arms.</label></li><li><input type="checkbox" id="cln-6"><label for="cln-6">Both arms are visited for testing, so both feel observed. (McCambridge, Witton and Elbourne, 2014)</label></li><li><input type="checkbox" id="cln-7"><label for="cln-7">Every breach is logged with a date and fix, and reported.</label></li></ul>
+
+<h2 id="balance">3. Balancing arms</h2>
+<p>Random assignment makes arms alike on average, but with 60 schools, bad luck can still put most large schools in one arm. Blocking prevents that: group similar schools first, then randomise within each group. <span class="cite">(Bruhn and McKenzie, 2009; Imai, King and Nall, 2009)</span></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Traits to balance"><table>
+<thead><tr><th scope="col">School or class trait</th><th scope="col">Why it matters</th></tr></thead>
+<tbody>
+<tr><th scope="row">Region or district</th><td>Different administrations, calendars and support</td></tr>
+<tr><th scope="row">Number of students per school or class</th><td>Larger classes change how a programme works</td></tr>
+<tr><th scope="row">Gender mix: share of girls; girls', boys' or mixed school</th><td>Learning gaps and parent involvement differ by gender</td></tr>
+<tr><th scope="row">Enrolment and attendance rate</th><td>Shows how many children the programme can reach</td></tr>
+<tr><th scope="row">Number of teachers and student-teacher ratio</th><td>Affects teacher workload and delivery</td></tr>
+<tr><th scope="row">Active users of the intervention</th><td>Prior use of Rumi or Slash Vid shapes take-up</td></tr>
+<tr><th scope="row">Baseline learning score (EGRA, EGMA or ASER)</th><td>The strongest predictor of the endline score</td></tr>
+<tr><th scope="row">Urban or rural; public or low-fee private</th><td>Different resources and parent profiles</td></tr>
+<tr><th scope="row">Teacher experience and training</th><td>Shapes how well a tweak is delivered</td></tr>
+</tbody></table></div>
+<h3>Studies across more than one region</h3>
+<p>Results from one place may not hold in another. <span class="cite">(Vivalt, 2020)</span></p>
+<ul>
+<li>Choose regions that are similar in economic conditions and school realities: household income, school types, class sizes, teacher qualifications and phone or internet access. If one region differs a lot, treat it as a separate study or a planned subgroup.</li>
+<li>Make region a block. Put an equal share of each region's schools in each arm. If Region A has 40 schools and Region B has 20, each arm gets 20 from A and 10 from B.</li>
+<li>Never place a whole region in one arm. If all treatment schools are in Rawalpindi and all control schools in Islamabad, any difference could come from the region.</li>
+<li>Report results for the whole sample first, then by region if the plan said so in advance.</li>
+</ul>
+<p class="progress" aria-live="polite"></p><ul class="checklist"><li><input type="checkbox" id="bal-0"><label for="bal-0">Region is a block; baseline score and school size are the other blocks.</label></li><li><input type="checkbox" id="bal-1"><label for="bal-1">Each region contributes an equal share of schools to each arm.</label></li><li><input type="checkbox" id="bal-2"><label for="bal-2">Standardised differences between arms are checked: under 0.05 SD is good, 0.05 to 0.25 SD is adjusted in analysis, over 0.25 SD is a problem. (What Works Clearinghouse, 2022)</label></li><li><input type="checkbox" id="bal-3"><label for="bal-3">Any re-randomisation rule is written in advance and accounted for in the analysis. (Morgan and Rubin, 2012)</label></li><li><input type="checkbox" id="bal-4"><label for="bal-4">Covariates are chosen in advance, not by balance-test p-values. (Mutz, Pemantle and Pham, 2019)</label></li><li><input type="checkbox" id="bal-5"><label for="bal-5">The randomisation script is saved with its random seed.</label></li></ul>
+<h3>See balance in action</h3>
+<p>Forty example schools across two regions. Toss a coin for each school, or block by region and pair schools on baseline score first, and compare the standardised differences.</p>
+<div class="panel">
+<div class="row"><div class="segmented" id="balance-method" role="group" aria-label="Randomisation method">
+<button type="button" data-method="simple" aria-pressed="true">Simple coin toss</button>
+<button type="button" data-method="block" aria-pressed="false">Blocked by region, paired on score</button>
+</div><button type="button" id="balance-redraw">Draw again</button><span class="progress" id="balance-seed" aria-live="polite"></span></div>
+<p id="balance-regions" aria-live="polite"></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Balance between arms"><table>
+<thead><tr><th scope="col">Trait</th><th scope="col" class="num">Arm A</th><th scope="col" class="num">Arm B</th><th scope="col" class="num">Std. difference</th><th scope="col">Status</th></tr></thead>
+<tbody id="balance-body"></tbody></table></div>
+<p class="small dim">Example data, not real schools.</p>
+</div>
+
+<h2 id="power">4. Powering the study and setting the timeline</h2>
+<p class="progress" aria-live="polite"></p><ul class="checklist"><li><input type="checkbox" id="pow-0"><label for="pow-0">The team has agreed the smallest gain worth scaling, in writing.</label></li><li><input type="checkbox" id="pow-1"><label for="pow-1">That gain is checked against what is realistic: most education programmes produce 0.05 to 0.20 SD. (Kraft, 2020; Evans and Yuan, 2022)</label></li><li><input type="checkbox" id="pow-2"><label for="pow-2">Inputs are collected: outcome SD, ICC, baseline R-squared, students per school, expected drop-out. (Hedges and Hedberg, 2007)</label></li><li><input type="checkbox" id="pow-3"><label for="pow-3">The MDE or number of schools is computed with the calculator and recorded. (Bloom, 1995)</label></li><li><input type="checkbox" id="pow-4"><label for="pow-4">The timeline matches how fast the outcome moves: weeks for usage, one term for teacher practice, a year or more for learning, plus follow-up.</label></li><li><input type="checkbox" id="pow-5"><label for="pow-5">No testing in exam weeks, Ramadan or the week after a long break.</label></li><li><input type="checkbox" id="pow-6"><label for="pow-6">Every assumption is written into the pre-analysis plan.</label></li></ul>
+<p><a class="btn" href="tools.html#calculator">Open the calculator</a></p>
+
+<h2 id="transparency">5. Transparency with teams and no tampering with results</h2>
+<p>Flexible choices made after seeing the data can turn noise into a "significant" result, and studies with null results often go unpublished. The fix is to decide and share the plan in advance. <span class="cite">(Simmons, Nelson and Simonsohn, 2011; Franco, Malhotra and Simonovits, 2014; Nosek et al., 2018)</span></p>
+<p class="progress" aria-live="polite"></p><ul class="checklist"><li><input type="checkbox" id="trn-0"><label for="trn-0">The study is registered before baseline on the AEA RCT Registry or OSF.</label></li><li><input type="checkbox" id="trn-1"><label for="trn-1">A pre-analysis plan names the main outcome, the comparison, covariates, subgroups and how to handle missing data. (Olken, 2015)</label></li><li><input type="checkbox" id="trn-2"><label for="trn-2">One main outcome; other outcomes are grouped into an index or corrected for multiple tests. (Anderson, 2008; Benjamini and Hochberg, 1995)</label></li><li><input type="checkbox" id="trn-3"><label for="trn-3">The design card or protocol is shared with programme, field and data teams at kick-off.</label></li><li><input type="checkbox" id="trn-4"><label for="trn-4">A change log is kept. Any change after baseline has a date, a reason and a sign-off.</label></li><li><input type="checkbox" id="trn-5"><label for="trn-5">The analyst is not the person whose programme is being judged, or a second analyst re-runs the analysis.</label></li><li><input type="checkbox" id="trn-6"><label for="trn-6">Every registered outcome is reported, including those with no effect.</label></li><li><input type="checkbox" id="trn-7"><label for="trn-7">Any analysis not in the plan is labelled exploratory.</label></li><li><input type="checkbox" id="trn-8"><label for="trn-8">Raw data are never edited. All cleaning happens in code.</label></li></ul>
+
+<h2 id="storage">6. Storing results so others can re-run them</h2>
+<p>Another analyst should be able to take the folder, press run, and get the same tables. Data should be findable, accessible, interoperable and reusable. <span class="cite">(Sandve et al., 2013; Wilkinson et al., 2016; Bj&auml;rkefur et al., 2021)</span></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Standard study folder"><table>
+<caption>The standard folder for every study</caption>
+<thead><tr><th scope="col">Folder or file</th><th scope="col">What goes in it</th></tr></thead>
+<tbody>
+<tr><th scope="row">README</th><td>What the study is, how to run it, software versions</td></tr>
+<tr><th scope="row">00 master script</th><td>Runs everything in order</td></tr>
+<tr><th scope="row">01 randomisation</th><td>Code, seed, and the list of schools and arms</td></tr>
+<tr><th scope="row">02 data / raw</th><td>Untouched data, read-only</td></tr>
+<tr><th scope="row">02 data / clean</th><td>Created by code only</td></tr>
+<tr><th scope="row">03 code</th><td>Cleaning, construction, analysis</td></tr>
+<tr><th scope="row">04 outputs</th><td>Tables and figures produced by code</td></tr>
+<tr><th scope="row">05 docs</th><td>Pre-analysis plan, design card, codebook, change log</td></tr>
+</tbody></table></div>
+<p class="progress" aria-live="polite"></p><ul class="checklist"><li><input type="checkbox" id="sto-0"><label for="sto-0">R or Stata scripts only; no manual edits in Excel.</label></li><li><input type="checkbox" id="sto-1"><label for="sto-1">Random seeds are set and recorded.</label></li><li><input type="checkbox" id="sto-2"><label for="sto-2">Code is under version control (Git), with a dated tag for each report.</label></li><li><input type="checkbox" id="sto-3"><label for="sto-3">A codebook lists every variable, its meaning, units and source.</label></li><li><input type="checkbox" id="sto-4"><label for="sto-4">Raw and de-identified data are stored apart; only de-identified data are shared.</label></li><li><input type="checkbox" id="sto-5"><label for="sto-5">Before publishing, a second person re-runs the master script on a clean computer and confirms the numbers match.</label></li></ul>
+<nav class="pager" aria-label="Previous and next"><a href="rct.html">Previous<span>Cluster RCT</span></a><a class="next" href="tools.html">Next<span>Tools</span></a></nav></article><figure class="plate" aria-hidden="true"><img src="assets/img/protocols.webp" alt="" width="1000" height="1414" decoding="async"></figure></div>
+</main>
+<!-- END PAGE CONTENT -->
+<!-- SHARED BLOCK: footer. Identical on every page. -->
+<div class="surface-band" aria-hidden="true"></div>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="foot-title">Taleemabad Experimentation Toolkit</p>
+      <p>A step-by-step guide for anyone starting a study at Taleemabad. Every rule is backed by published research; see <a href="references.html">References</a>.</p>
+    </div>
+    <p><a href="dictionary.html">Dictionary</a> &middot; <a href="protocols.html">Protocols</a> &middot; <a href="tools.html">Tools</a></p>
+  </div>
+</footer>
+<!-- END SHARED BLOCK: footer -->
+</body>
+</html>

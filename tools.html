@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools | Taleemabad Experimentation Toolkit</title>
+<meta name="description" content="Sample size and MDE calculator, study chooser and timelines for every study design.">
+<meta name="theme-color" content="#0d225f">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+</head>
+<body data-page="tools">
+<!-- SHARED BLOCK: skip link + header. Identical on every page except aria-current on the active nav link. See docs/ARCHITECTURE.md -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Taleemabad <span>Experimentation Toolkit</span></a>
+    <nav class="site-nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="index.html#studies">Studies</a></li><li><a href="dictionary.html">Dictionary</a></li><li><a href="protocols.html">Protocols</a></li><li><a href="tools.html" aria-current="page">Tools</a></li><li><a href="references.html">References</a></li></ul></nav>
+    <button type="button" class="sound-toggle" aria-pressed="false">Sound off</button>
+  </div>
+</header>
+<!-- END SHARED BLOCK: header -->
+
+<!-- PAGE CONTENT: unique to this page -->
+<main id="main" class="wrap">
+<div class="prose">
+<p class="eyebrow">Plan your study</p>
+<h1>Tools</h1>
+<p class="lede">A calculator for school-randomised studies, a study chooser, and the timelines for every design.</p>
+
+<h2 id="calculator">Sample size and MDE calculator</h2>
+<p class="dim">For studies that randomise whole schools. Move the sliders and watch the smallest detectable effect change. <span class="cite">(Bloom, Richburg-Hayes and Black, 2007; Dong and Maynard, 2013)</span></p>
+<div class="panel" id="mde-calc">
+<div class="controls">
+<div class="control"><label for="c-schools">Schools in the study <output id="o-schools" for="c-schools"></output></label><input type="range" id="c-schools" min="10" max="300" step="2" value="98"></div>
+<div class="control"><label for="c-per-school">Students tested per school <output id="o-per-school" for="c-per-school"></output></label><input type="range" id="c-per-school" min="5" max="60" step="1" value="20"></div>
+<div class="control"><label for="c-icc">ICC <output id="o-icc" for="c-icc"></output></label><input type="range" id="c-icc" min="0.02" max="0.5" step="0.01" value="0.2"></div>
+<div class="control"><label for="c-r2-school">Baseline R&sup2;, school level <output id="o-r2-school" for="c-r2-school"></output></label><input type="range" id="c-r2-school" min="0" max="0.9" step="0.05" value="0.5"></div>
+<div class="control"><label for="c-r2-student">Baseline R&sup2;, student level <output id="o-r2-student" for="c-r2-student"></output></label><input type="range" id="c-r2-student" min="0" max="0.9" step="0.05" value="0.4"></div>
+<div class="control"><label for="c-target">Target effect <output id="o-target" for="c-target"></output></label><input type="range" id="c-target" min="0.05" max="0.5" step="0.01" value="0.2"></div>
+<div class="control control--stack"><span class="small dim" id="power-label">Power</span><div class="segmented" id="c-power" role="group" aria-labelledby="power-label"><button type="button" data-power="0.8" aria-pressed="true">80%</button><button type="button" data-power="0.9" aria-pressed="false">90%</button></div></div>
+</div>
+<div class="results" aria-live="polite">
+<div class="result"><div class="k">MDE</div><div class="v" id="r-mde"></div><div class="s" id="r-mde-s"></div></div>
+<div class="result"><div class="k">Design effect</div><div class="v" id="r-de"></div><div class="s" id="r-de-s"></div></div>
+<div class="result"><div class="k">Schools needed</div><div class="v" id="r-need"></div><div class="s" id="r-need-s"></div></div>
+</div>
+<p class="small dim">Even split between arms, 5 percent significance, two-sided test. See <a href="dictionary.html#mde">MDE</a> and <a href="dictionary.html#icc">ICC</a> in the dictionary.</p>
+</div>
+
+<h2 id="chooser">Which study do I need?</h2>
+<div class="panel" id="chooser-box" aria-live="polite"></div>
+
+<h2 id="timelines">Timelines and sizes at a glance</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Timelines for every design"><table>
+<thead><tr><th scope="col">Study</th><th scope="col">Question it answers</th><th scope="col">Minimum</th><th scope="col">Recommended</th><th scope="col">Typical size</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="ab-test.html">Mini A/B test</a></th><td>Which version works better?</td><td>4 weeks</td><td>6 to 10 weeks</td><td>1,000+ students or 40+ schools</td></tr>
+<tr><th scope="row"><a href="retrospective.html">Retrospective analysis</a></th><td>What happened, and did it seem to help?</td><td>4 weeks</td><td>8 to 12 weeks</td><td>Existing records</td></tr>
+<tr><th scope="row"><a href="qualitative.html">Qualitative study</a></th><td>Why, and how do people experience it?</td><td>4 weeks</td><td>6 to 12 weeks</td><td>9 to 17 interviews per subgroup</td></tr>
+<tr><th scope="row"><a href="pre-pilot.html">Pre-pilot</a></th><td>Can we run it at all?</td><td>2 weeks</td><td>4 to 8 weeks</td><td>3 to 10 schools</td></tr>
+<tr><th scope="row"><a href="full-pilot.html">Full pilot</a></th><td>Can we run it at scale?</td><td>1 term</td><td>1 term plus baseline and endline</td><td>10 to 20 schools per arm</td></tr>
+<tr><th scope="row"><a href="phase-in.html">Phase-in study</a></th><td>Does it work, while everyone gets it in turn?</td><td>2 phases of 1 term</td><td>1 to 2 school years</td><td>30+ schools</td></tr>
+<tr><th scope="row"><a href="rct.html">Cluster RCT</a></th><td>Does it work, for whom, and does it last?</td><td>1 academic year</td><td>2 to 3 years plus follow-up</td><td>60 to 200 schools</td></tr>
+</tbody></table></div>
+<p class="small dim">Toolkit guidance drawn from the sources on each study page. Lengths include data collection.</p>
+</div>
+</main>
+<!-- END PAGE CONTENT -->
+<!-- SHARED BLOCK: footer. Identical on every page. -->
+<div class="surface-band" aria-hidden="true"></div>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="foot-title">Taleemabad Experimentation Toolkit</p>
+      <p>A step-by-step guide for anyone starting a study at Taleemabad. Every rule is backed by published research; see <a href="references.html">References</a>.</p>
+    </div>
+    <p><a href="dictionary.html">Dictionary</a> &middot; <a href="protocols.html">Protocols</a> &middot; <a href="tools.html">Tools</a></p>
+  </div>
+</footer>
+<!-- END SHARED BLOCK: footer -->
+</body>
+</html>

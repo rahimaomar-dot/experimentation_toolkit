@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase-in study | Taleemabad Experimentation Toolkit</title>
+<meta name="description" content="How to test a programme while rolling it out to schools in randomly ordered waves.">
+<meta name="theme-color" content="#0d225f">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+</head>
+<body data-page="phase-in">
+<!-- SHARED BLOCK: skip link + header. Identical on every page except aria-current on the active nav link. See docs/ARCHITECTURE.md -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Taleemabad <span>Experimentation Toolkit</span></a>
+    <nav class="site-nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="index.html#studies" aria-current="true">Studies</a></li><li><a href="dictionary.html">Dictionary</a></li><li><a href="protocols.html">Protocols</a></li><li><a href="tools.html">Tools</a></li><li><a href="references.html">References</a></li></ul></nav>
+    <button type="button" class="sound-toggle" aria-pressed="false">Sound off</button>
+  </div>
+</header>
+<!-- END SHARED BLOCK: header -->
+<!-- SHARED BLOCK: study rail. Same on all 7 study pages; aria-current marks this page. -->
+<nav class="study-rail" aria-label="Study types, quickest to longest"><div class="wrap"><ol><li><a href="ab-test.html">Mini A/B test</a></li><li><a href="retrospective.html">Retrospective analysis</a></li><li><a href="qualitative.html">Qualitative study</a></li><li><a href="pre-pilot.html">Pre-pilot</a></li><li><a href="full-pilot.html">Full pilot</a></li><li><a href="phase-in.html" aria-current="page">Phase-in study</a></li><li><a href="rct.html">Cluster RCT</a></li></ol></div></nav>
+<!-- PAGE CONTENT: unique to this page -->
+<main id="main" class="wrap">
+<div class="page-grid"><article class="prose">
+<p class="eyebrow">Study type 6</p>
+<h1>Phase-in study</h1>
+<p class="lede">Use it when every school will get the programme in the end, but there is not enough money, staff or devices to start everywhere at once. Chance decides the order in which schools join. Schools waiting their turn are the comparison until they start. <span class="cite">(Duflo, Glennerster and Kremer, 2007)</span></p>
+<dl class="facts"><div><dt>Minimum</dt><dd>2 phases of 1 term</dd></div><div><dt>Recommended</dt><dd>1 to 2 school years</dd></div><div><dt>Typical size</dt><dd>30+ schools</dd></div><div><dt>Best indicator</dt><dd>Gold</dd></div></dl>
+<h2>Two versions</h2>
+<p><strong>Randomised phase-in.</strong> Schools are randomly split into Wave 1 (starts now) and Wave 2 (starts next term or next year). Compare the two waves before Wave 2 starts.</p>
+<p><strong>Stepped wedge.</strong> All schools start without the programme. At each step a randomly chosen group crosses over, until every school has it. Every school is tested at every step. <span class="cite">(Hussey and Hughes, 2007; Hemming et al., 2015)</span></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Stepped wedge rollout"><table>
+<caption>A four-wave stepped wedge. Every school is tested every term.</caption>
+<thead><tr><th scope="col">Group</th><th scope="col">Term 1</th><th scope="col">Term 2</th><th scope="col">Term 3</th><th scope="col">Term 4</th></tr></thead>
+<tbody>
+<tr><th scope="row">Wave 1</th><td>Programme</td><td>Programme</td><td>Programme</td><td>Programme</td></tr>
+<tr><th scope="row">Wave 2</th><td class="dim">Waiting</td><td>Programme</td><td>Programme</td><td>Programme</td></tr>
+<tr><th scope="row">Wave 3</th><td class="dim">Waiting</td><td class="dim">Waiting</td><td>Programme</td><td>Programme</td></tr>
+<tr><th scope="row">Wave 4</th><td class="dim">Waiting</td><td class="dim">Waiting</td><td class="dim">Waiting</td><td>Programme</td></tr>
+</tbody></table></div>
+<h2>Strengths</h2>
+<ul><li>Fair and easy to explain to government partners and communities, because everyone gets the programme.</li><li>Fits a real rollout, so the study can use a plan that already exists.</li></ul>
+<h2>Risks and how to manage them</h2>
+<ul>
+<li><strong>Time and programme are mixed up.</strong> Later waves also start later in the year. Adjust for time in the analysis. <span class="cite">(Hemming et al., 2015)</span></li>
+<li><strong>Waiting schools change their behaviour.</strong> Tell schools their start date only when needed, and track any early use.</li>
+<li><strong>No long-term comparison.</strong> Once the last wave starts, no control group remains. If you need two-year effects, keep a final group waiting longer, or choose a cluster RCT.</li>
+<li><strong>Short gaps miss slow effects.</strong> Leave at least one full term between phases when the outcome is learning.</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li>List all schools and their baseline data.</li>
+<li>Group schools into blocks that are alike (same region, similar size), then randomly assign the start order within each block (see <a href="protocols.html#balance">Balancing arms</a>).</li>
+<li>Fix the phase dates around the school calendar.</li>
+<li>Test every school at every step with the same test.</li>
+<li>Report with the stepped wedge checklist. <span class="cite">(Hemming et al., 2018)</span></li>
+</ol>
+<h2>Sources for this page</h2><ul class="refs"><li>Duflo, E., Glennerster, R., and Kremer, M. (2007). Using randomization in development economics research: A toolkit. <em>Handbook of Development Economics</em>. <a href="https://doi.org/10.1016/S1573-4471(07)04061-2" rel="noopener">doi.org/10.1016/S1573-4471(07)04061-2</a></li><li>Hussey, M. A., and Hughes, J. P. (2007). Design and analysis of stepped wedge cluster randomized trials. <em>Contemporary Clinical Trials</em>. <a href="https://doi.org/10.1016/j.cct.2006.05.007" rel="noopener">doi.org/10.1016/j.cct.2006.05.007</a></li><li>Hemming, K., et al. (2015). The stepped wedge cluster randomised trial. <em>BMJ</em>. <a href="https://doi.org/10.1136/bmj.h391" rel="noopener">doi.org/10.1136/bmj.h391</a></li><li>Hemming, K., et al. (2018). Reporting of stepped wedge cluster randomised trials. <em>BMJ</em>. <a href="https://doi.org/10.1136/bmj.k1614" rel="noopener">doi.org/10.1136/bmj.k1614</a></li></ul><nav class="pager" aria-label="Previous and next"><a href="full-pilot.html">Previous<span>Full pilot</span></a><a class="next" href="rct.html">Next<span>Cluster RCT</span></a></nav></article><figure class="plate" aria-hidden="true"><img src="assets/img/phase-in.webp" alt="" width="1000" height="1414" decoding="async"></figure></div>
+</main>
+<!-- END PAGE CONTENT -->
+<!-- SHARED BLOCK: footer. Identical on every page. -->
+<div class="surface-band" aria-hidden="true"></div>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="foot-title">Taleemabad Experimentation Toolkit</p>
+      <p>A step-by-step guide for anyone starting a study at Taleemabad. Every rule is backed by published research; see <a href="references.html">References</a>.</p>
+    </div>
+    <p><a href="dictionary.html">Dictionary</a> &middot; <a href="protocols.html">Protocols</a> &middot; <a href="tools.html">Tools</a></p>
+  </div>
+</footer>
+<!-- END SHARED BLOCK: footer -->
+</body>
+</html>
