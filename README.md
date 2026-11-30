@@ -1,6 +1,6 @@
-# Taleemabad Experimentation Toolkit
+# Experimentation Toolkit
 
-A static website that guides Taleemabad staff through designing and running studies in schools: mini A/B tests, retrospective analyses, qualitative studies, pre-pilots, full pilots, phase-in studies and two-to-three-year cluster RCTs. It also covers six shared protocols (ethics, clean arms, balanced arms, powering, transparency, reproducible storage), a dictionary of key terms, planning tools and a full reference list with DOIs.
+A static website, built for Taleemabad, that guides staff through designing and running studies in schools: mini A/B tests, retrospective analyses, qualitative studies, pre-pilots, full pilots, phase-in studies and two-to-three-year cluster RCTs. It also covers six shared protocols (ethics, clean arms, balanced arms, powering, transparency, reproducible storage), a dictionary of key terms, planning tools and a full reference list with DOIs.
 
 - Plain HTML, CSS and JavaScript. No framework, no package manager, no build step.
 - What you see in the `.html` files is exactly what is deployed.
@@ -14,7 +14,7 @@ cd experimentation_toolkit
 python -m http.server 8000      # or: npx serve .
 ```
 
-Open http://localhost:8000. Opening `index.html` straight from disk also works, but serve the folder to test sounds and the clean URLs used in production.
+Open http://localhost:8000. Opening `index.html` straight from disk also works, but serve the folder to test the clean URLs used in production.
 
 ## Deploy
 
@@ -38,12 +38,11 @@ The site deploys to Vercel as-is. Step-by-step instructions: [docs/DEPLOY-VERCEL
 ├── references.html       All sources, grouped by page, with DOIs
 ├── 404.html              Not-found page (Vercel serves it automatically)
 ├── css/style.css         The only stylesheet. Design tokens at the top.
-├── js/main.js            The only script. Cursor glow, sound, all interactive tools.
+├── js/main.js            The only script. Cursor glow and all interactive tools.
 ├── assets/
 │   ├── fonts/            Newsreader + Public Sans (woff2) and their OFL licences
-│   ├── img/              Page illustrations (WebP, 1000 px wide)
+│   ├── bg/               Full-page ocean backgrounds, one per page (WebP, 1600 px wide)
 │   ├── cursor/           Custom cursor SVGs (default + pointer)
-│   ├── sounds/           droplet.wav, the optional click sound
 │   └── favicon.svg
 ├── docs/                 Engineering documentation (start here)
 ├── vercel.json           Static hosting settings (clean URLs, asset caching)
@@ -57,8 +56,8 @@ The site deploys to Vercel as-is. Step-by-step instructions: [docs/DEPLOY-VERCEL
 | --- | --- |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Understand how a page is put together, edit the header, nav or footer, add or remove a page |
 | [docs/DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md) | Change colours, fonts, spacing, page accents, hover effects, the cursor, or any component's look |
-| [docs/JAVASCRIPT.md](docs/JAVASCRIPT.md) | Change a calculator, the study chooser, checklists, the balance demo, sound or the cursor glow |
-| [docs/CONTENT-GUIDE.md](docs/CONTENT-GUIDE.md) | Edit text, add a dictionary term, add a reference, replace an illustration |
+| [docs/JAVASCRIPT.md](docs/JAVASCRIPT.md) | Change a calculator, the study chooser, checklists, the balance demo or the cursor glow |
+| [docs/CONTENT-GUIDE.md](docs/CONTENT-GUIDE.md) | Edit text, add a dictionary term, add a reference, replace a page background |
 | [docs/DEPLOY-VERCEL.md](docs/DEPLOY-VERCEL.md) | Publish the site or connect a custom domain |
 
 ## Find any element fast
@@ -76,6 +75,6 @@ The class and ID reference tables in [docs/DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.
 - Keep every colour, font and space as a CSS custom property. No raw values in selectors.
 - Every text colour must reach WCAG AA contrast (4.5:1 for body text) on its background.
 - Keep keyboard access and visible `:focus-visible` outlines on everything you can click.
-- Keep motion and sound behind the `prefers-reduced-motion` checks already in place.
+- Keep motion behind the `prefers-reduced-motion` checks already in place.
 - The header, study rail and footer are copied in every page. Change all pages together (see ARCHITECTURE.md).
 - Writing style: short sentences, plain words, no em dashes. See CONTENT-GUIDE.md.

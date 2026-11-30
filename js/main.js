@@ -1,4 +1,4 @@
-/* Taleemabad Experimentation Toolkit: cursor, sound and interaction logic.
+/* Experimentation Toolkit: cursor glow and interaction logic.
    No framework. Each feature runs only if its elements exist on the page. */
 (function () {
   "use strict";
@@ -47,43 +47,6 @@
     });
     el.addEventListener("pointerleave", function () { el.style.transform = ""; });
   });
-
-  /* ---------- Sound: off by default, opt-in, never with reduced motion ---------- */
-  (function sound() {
-    var toggle = $(".sound-toggle");
-    var audio = null;
-    var on = store.get("tk-sound") === true;
-    function allowed() { return !reduceMotion.matches; }
-    function render() {
-      if (!toggle) return;
-      if (!allowed()) {
-        toggle.setAttribute("aria-pressed", "false");
-        toggle.disabled = true;
-        toggle.textContent = "Sound off";
-        toggle.title = "Sound is off because your device asks for reduced motion";
-        return;
-      }
-      toggle.disabled = false;
-      toggle.setAttribute("aria-pressed", on ? "true" : "false");
-      toggle.textContent = on ? "Sound on" : "Sound off";
-    }
-    function play() {
-      if (!on || !allowed()) return;
-      try {
-        if (!audio) { audio = new Audio("assets/sounds/droplet.wav"); audio.volume = 0.35; }
-        audio.currentTime = 0;
-        var p = audio.play();
-        if (p && p.catch) p.catch(function () {});
-      } catch (e) { /* audio unavailable */ }
-    }
-    if (toggle) toggle.addEventListener("click", function () { on = !on; store.set("tk-sound", on); render(); play(); });
-    document.addEventListener("click", function (e) {
-      var t = e.target.closest("button, .btn, a");
-      if (t && t !== toggle) play();
-    });
-    reduceMotion.addEventListener && reduceMotion.addEventListener("change", render);
-    render();
-  })();
 
   /* ---------- Statistics helpers ---------- */
   function erf(x) {

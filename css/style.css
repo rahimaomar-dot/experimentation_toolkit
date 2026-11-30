@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Taleemabad Experimentation Toolkit
+   Experimentation Toolkit
    Theme: night ocean, editorial minimal, with quiet micro-interactions.
    Every colour, font and space below comes from the tokens in :root.
    Full reference: docs/DESIGN-SYSTEM.md
@@ -10,7 +10,7 @@
      3. Page accents     body[data-page] -> --accent
      4. Base             element defaults, selection, headings, lists
      5. Links, buttons   hover / press / focus states, .btn, .skip
-     6. Layout           .wrap, header, nav, study rail, page grid, plate
+     6. Layout           .wrap, header, nav, study rail, page background, .reading panel
      7. Components       facts, study list, tables, tiers, chips, notes,
                          panels, calculators, forms, checklists, chooser,
                          dictionary, references, pager
@@ -64,7 +64,6 @@
   --text: #e8f1fa;          /* 13.0:1 on --bg */
   --text-dim: #b9cbe2;      /* 9.0:1 on --bg */
   --text-on-light: var(--ocean-900); /* 6.3:1 or better on the light footer */
-  --sheen: linear-gradient(180deg, var(--ocean-900) 0%, var(--ocean-700) 30%, var(--ocean-400) 62%, var(--ocean-300) 82%, var(--ocean-200) 100%);
   --glow-soft: rgba(126, 172, 231, 0.35);
   --glow-core: rgba(40, 68, 150, 0.45);
   --glow-mid: rgba(40, 68, 150, 0.12);
@@ -128,7 +127,7 @@
 
   /* Layout */
   --max: 72rem;
-  --plate-w: 22rem;
+  --reading-w: 48rem;
   --header-h: 4rem;
   --radius: 0.5rem;
   --radius-lg: 1rem;
@@ -145,21 +144,46 @@
   --cursor: url("../assets/cursor/cursor.svg") 4 3, auto;
   --cursor-pointer: url("../assets/cursor/cursor-pointer.svg") 7 7, pointer;
   --cursor-glow-size: 18rem;
+
+  /* Page backgrounds: one ocean illustration per page (assets/bg) */
+  --page-bg-home: url("../assets/bg/home.webp");
+  --page-bg-dictionary: url("../assets/bg/dictionary.webp");
+  --page-bg-ab: url("../assets/bg/ab.webp");
+  --page-bg-retrospective: url("../assets/bg/retrospective.webp");
+  --page-bg-qualitative: url("../assets/bg/qualitative.webp");
+  --page-bg-pre-pilot: url("../assets/bg/pre-pilot.webp");
+  --page-bg-full-pilot: url("../assets/bg/full-pilot.webp");
+  --page-bg-phase-in: url("../assets/bg/phase-in.webp");
+  --page-bg-rct: url("../assets/bg/rct.webp");
+  --page-bg-protocols: url("../assets/bg/protocols.webp");
+  --page-bg-tools: url("../assets/bg/tools.webp");
+  --page-bg-references: url("../assets/bg/references.webp");
+  --page-bg: var(--page-bg-home);
+  --page-bg-position: center bottom;
+  --page-bg-ratio: 0.707;   /* width / height of the artwork (A4 portrait) */
+  --page-bg-fade: linear-gradient(90deg, transparent 0%, #000 35%);  /* soft left edge on wide screens */
+  /* The ocean gradient of the design (visuals/2.png), used wherever the artwork is not */
+  --ocean-gradient: linear-gradient(180deg, #0d225f 0%, #2b467d 20%, #48699b 40%, #668db9 60%, #83b0d7 80%, #a0d3f4 100%);
+  /* Darkens the artwork toward the deep navy of the design, more at the light bottom */
+  --bg-shade: linear-gradient(180deg, rgba(13, 34, 95, 0.15) 0%, rgba(13, 34, 95, 0.35) 55%, rgba(13, 34, 95, 0.55) 100%);
+  /* Reading panel: keeps every text colour above WCAG AA over any part of the artwork */
+  --reading-bg: rgba(10, 27, 77, 0.82);
+  --reading-blur: 6px;
 }
 
-/* Per-page accent. Only the accent changes; background and text stay the same. */
-body[data-page="home"] { --accent: var(--accent-home); }
-body[data-page="dictionary"] { --accent: var(--accent-dictionary); }
-body[data-page="ab"] { --accent: var(--accent-ab); }
-body[data-page="retrospective"] { --accent: var(--accent-retrospective); }
-body[data-page="qualitative"] { --accent: var(--accent-qualitative); }
-body[data-page="pre-pilot"] { --accent: var(--accent-pre-pilot); }
-body[data-page="full-pilot"] { --accent: var(--accent-full-pilot); }
-body[data-page="phase-in"] { --accent: var(--accent-phase-in); }
-body[data-page="rct"] { --accent: var(--accent-rct); }
-body[data-page="protocols"] { --accent: var(--accent-protocols); }
-body[data-page="tools"] { --accent: var(--accent-tools); }
-body[data-page="references"] { --accent: var(--accent-references); }
+/* Per page: accent colour and background artwork. Body text colour never changes. */
+body[data-page="home"] { --accent: var(--accent-home); --page-bg: var(--page-bg-home); }
+body[data-page="dictionary"] { --accent: var(--accent-dictionary); --page-bg: var(--page-bg-dictionary); }
+body[data-page="ab"] { --accent: var(--accent-ab); --page-bg: var(--page-bg-ab); }
+body[data-page="retrospective"] { --accent: var(--accent-retrospective); --page-bg: var(--page-bg-retrospective); }
+body[data-page="qualitative"] { --accent: var(--accent-qualitative); --page-bg: var(--page-bg-qualitative); }
+body[data-page="pre-pilot"] { --accent: var(--accent-pre-pilot); --page-bg: var(--page-bg-pre-pilot); }
+body[data-page="full-pilot"] { --accent: var(--accent-full-pilot); --page-bg: var(--page-bg-full-pilot); }
+body[data-page="phase-in"] { --accent: var(--accent-phase-in); --page-bg: var(--page-bg-phase-in); }
+body[data-page="rct"] { --accent: var(--accent-rct); --page-bg: var(--page-bg-rct); }
+body[data-page="protocols"] { --accent: var(--accent-protocols); --page-bg: var(--page-bg-protocols); }
+body[data-page="tools"] { --accent: var(--accent-tools); --page-bg: var(--page-bg-tools); }
+body[data-page="references"] { --accent: var(--accent-references); --page-bg: var(--page-bg-references); }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -177,6 +201,27 @@ body {
   flex-direction: column;
 }
 body > main { flex: 1 0 auto; width: 100%; }
+/* Full-page ocean background, fixed so it stays in view while the text scrolls over it.
+   ::before is the ocean gradient from the design (fills the whole screen).
+   ::after is the page's illustration. On tall screens it covers the screen;
+   on wide screens it is shown whole, full height on the right, fading into the gradient on its left. */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+body::before { z-index: -2; background: var(--bg-shade), var(--ocean-gradient); }
+body::after { z-index: -1; background: var(--bg-shade), var(--page-bg) var(--page-bg-position) / cover no-repeat; }
+@media (min-aspect-ratio: 4/5) {
+  body::after {
+    left: auto;
+    width: calc(100vh * var(--page-bg-ratio));
+    -webkit-mask-image: var(--page-bg-fade);
+    mask-image: var(--page-bg-fade);
+  }
+}
 ::selection { background: var(--accent); color: var(--text-on-light); }
 img { max-width: 100%; height: auto; display: block; }
 h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: var(--lh-tight); text-wrap: balance; margin: 0; }
@@ -284,48 +329,30 @@ a:hover {
   font-weight: 600;
   border-bottom-color: var(--accent);
 }
-.sound-toggle { font-size: var(--fs-xs); padding: var(--s-1) var(--s-2); }
-.sound-toggle[aria-pressed="true"] { border-color: var(--accent); }
-
-/* Study rail */
-.study-rail { border-bottom: var(--border) solid var(--line); }
-.study-rail ol { display: flex; gap: var(--s-1); overflow-x: auto; list-style: none; margin: 0; padding: var(--s-1) 0; max-width: none; counter-reset: study; }
-.study-rail li { margin: 0; flex: none; counter-increment: study; }
+/* Study rail: the row of study types under the header */
+.study-rail { background: var(--veil); border-bottom: var(--border) solid var(--line); }
+.study-rail ol { display: flex; gap: var(--s-1); overflow-x: auto; list-style: none; margin: 0; padding: var(--s-1) 0; max-width: none; }
+.study-rail li { margin: 0; flex: none; }
 .study-rail a { font-size: var(--fs-sm); color: var(--text-dim); text-decoration: none; padding: var(--s-1); border-bottom: var(--border-strong) solid transparent; white-space: nowrap; }
-.study-rail a::before { content: counter(study) " "; color: var(--text-dim); }
 .study-rail a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 .study-rail a[aria-current="page"] { color: var(--accent); font-weight: 600; border-bottom-color: var(--accent); }
 
 /* Main */
 main { padding-top: var(--s-6); padding-bottom: var(--s-12); }
-.page-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
-@media (min-width: 62rem) { .page-grid { grid-template-columns: minmax(0, 1fr) var(--plate-w); gap: var(--s-8); } }
 .prose { min-width: 0; }
 
-/* Illustration plate: the page's artwork, sticky beside the text on wide screens */
-.plate {
-  margin: 0;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background: var(--sheen);
+/* Reading panel: translucent navy sheet over the background artwork.
+   Left-aligned and narrower than the page, so the ocean shows beside it on wide screens. */
+.reading {
+  max-width: var(--reading-w);
+  background: var(--reading-bg);
+  -webkit-backdrop-filter: blur(var(--reading-blur));
+  backdrop-filter: blur(var(--reading-blur));
   border: var(--border) solid var(--line);
-  order: -1;
-  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  padding: var(--s-3) var(--s-2);
 }
-.plate img { width: 100%; height: 100%; object-fit: cover; object-position: center 78%; }
-.plate--plain { min-height: var(--s-12); }
-@media (min-width: 62rem) {
-  .plate {
-    order: 0;
-    position: sticky;
-    top: calc(var(--header-h) + var(--s-4));
-    align-self: start;
-    aspect-ratio: auto;
-    height: calc(100vh - var(--header-h) - var(--s-8));
-    max-height: 46rem;
-  }
-  .plate img { object-position: center bottom; }
-}
+@media (min-width: 48rem) { .reading { padding: var(--s-6) var(--s-6); } }
 
 /* Headings and small text */
 .eyebrow { font-size: var(--fs-xs); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--text-dim); margin: 0 0 var(--s-2); }

@@ -4,7 +4,7 @@ All behaviour lives in `js/main.js`: one file, no dependencies, wrapped in a sin
 
 Each feature starts by looking for its elements. If they are not on the page, the feature does nothing. That is why one script can serve all pages.
 
-The site reads fully without JavaScript. Only the tools, the sound and the cursor glow need it.
+The site reads fully without JavaScript. Only the tools and the cursor glow need it.
 
 ## Shared helpers (top of the file)
 
@@ -28,19 +28,6 @@ Adds `<div class="cursor-glow">` to the body. It follows the mouse with easing. 
 ### Magnetic buttons
 
 Targets `.btn--primary` and any element with `data-magnetic`. The button leans a few pixels toward the mouse. Same pointer and motion checks as the glow.
-
-### Sound
-
-| Element | Role |
-| --- | --- |
-| `.sound-toggle` | Header button. Its `aria-pressed` and text change between "Sound off" and "Sound on". |
-| `assets/sounds/droplet.wav` | The sound file, volume 0.35 |
-
-- Off by default. The choice is saved in `localStorage` key `tk-sound`.
-- When on, any click on a button, `.btn` or link plays the sound.
-- With reduced motion, the toggle is disabled and no sound plays.
-
-To change the sound, replace `droplet.wav` (keep it short and quiet) or change the path in the `sound()` block.
 
 ### SD slider (dictionary.html)
 
@@ -134,7 +121,6 @@ The 40 schools are generated from a fixed seed, so everyone sees the same exampl
 
 | Key | Holds |
 | --- | --- |
-| `tk-sound` | `true` when sound is on |
 | `tk-card` | A/B design card answers |
 | `tk-ticks` | Protocol checklist ticks |
 
@@ -145,5 +131,5 @@ Everything stays in the visitor's own browser. Nothing is sent anywhere.
 1. Serve the folder (`python -m http.server 8000`) and open the page you changed.
 2. Open DevTools and check the Console has no errors.
 3. Try the feature with the keyboard only (Tab, Space, Enter, arrow keys on sliders).
-4. In DevTools, open Rendering and emulate `prefers-reduced-motion: reduce`. Check that nothing moves and sound is disabled.
+4. In DevTools, open Rendering and emulate `prefers-reduced-motion: reduce`. Check that nothing moves.
 5. Run `node --check js/main.js` if you have Node installed.

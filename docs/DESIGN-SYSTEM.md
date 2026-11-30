@@ -31,7 +31,6 @@ These six colours come from the designer's palette (`visuals/1.png` in the origi
 | `--text-dim` | `#b9cbe2` | 9.0 : 1 | Secondary text, labels, citations |
 | `--text-on-light` | `var(--ocean-900)` | 6.3 : 1 or better on the footer | Footer text, text on accent-filled buttons |
 | `--veil` | translucent navy | n/a | Header background |
-| `--sheen` | gradient of the palette | n/a | Plates without artwork |
 
 Semantic colours (`--good`, `--warn`, `--bad` and their `-bg` tints) appear only in status chips, and always with a word ("Good", "Adjust", "Problem"). Tier colours (`--gold`, `--silver`, `--bronze`) appear only in tier labels, also always with a word.
 
@@ -61,6 +60,29 @@ body[data-page="ab"] { --accent: var(--accent-ab); }
 ```
 
 To change a page's accent, change its `--accent-*` value. Check contrast against `#0d225f` (WebAIM contrast checker or Chrome DevTools); keep it at 4.5 : 1 or above because the accent is also used for link text on hover.
+
+## Page backgrounds
+
+Every page has a full-page ocean background. Nothing about it is in the HTML; it is set in CSS from `data-page`.
+
+| Token | Value | Meaning |
+| --- | --- | --- |
+| `--page-bg-<page>` | `url("../assets/bg/<page>.webp")` | One per page: home, dictionary, ab, retrospective, qualitative, pre-pilot, full-pilot, phase-in, rct, protocols, tools, references |
+| `--page-bg` | set per page | The artwork in use. Defaults to the home artwork (used by 404). |
+| `--page-bg-position` | `center bottom` | Where the artwork is anchored on tall screens |
+| `--page-bg-ratio` | 0.707 | Width divided by height of the artwork (A4 portrait). Sets its width on wide screens. |
+| `--page-bg-fade` | gradient mask | Softens the artwork's left edge on wide screens |
+| `--ocean-gradient` | six stops, `#0d225f` to `#a0d3f4` | The design's gradient (sampled from visuals/2.png); fills the screen around the artwork |
+| `--bg-shade` | navy, 15% at top to 55% at bottom | Darkens the artwork toward the deep navy of the design |
+| `--reading-bg` | navy at 82% | Fill of the reading panel |
+| `--reading-blur` | 6px | Blur behind the reading panel |
+
+How it is drawn (see the "Full-page ocean background" block in `css/style.css`):
+
+- `body::before`: `--bg-shade` over `--ocean-gradient`, fixed, full screen.
+- `body::after`: `--bg-shade` over the artwork, fixed. Taller than 4/5: covers the screen. Wider: full height, `--page-bg-ratio` wide, on the right, faded on the left by `--page-bg-fade`.
+
+To make the artwork lighter or darker, change the alphas in `--bg-shade`. Keep `--reading-bg` at 0.8 or more so the accent colours stay above 4.5 : 1 over the lightest part of any artwork.
 
 ## Typography
 
@@ -104,11 +126,11 @@ All spacing uses 0.5rem steps:
 | Token | Value | Meaning |
 | --- | --- | --- |
 | `--max` | 72rem | Maximum content width (`.wrap`) |
-| `--plate-w` | 22rem | Width of the illustration column on wide screens |
+| `--reading-w` | 48rem | Maximum width of the reading panel (`.reading`) |
 | `--header-h` | 4rem | Header height, also used for sticky offsets |
 | `--radius` / `--radius-lg` | 0.5rem / 1rem | Corner radii |
 
-Breakpoints (written directly in media queries, because custom properties cannot be used there): 40rem (two-column grids), 48rem (wider gutters, sticky header), 62rem (illustration moves beside the text and becomes sticky).
+Breakpoints (written directly in media queries, because custom properties cannot be used there): 40rem (two-column grids), 48rem (wider gutters, sticky header, roomier reading panel). The background switches layout at aspect ratio 4/5: taller than that, the artwork covers the screen; wider, it is shown whole on the right.
 
 ## Motion and interaction
 
@@ -125,7 +147,7 @@ Rules:
 - Links are `display: inline-block` so that the scale works; `vertical-align: top` keeps multi-line links aligned with list numbers.
 - Focus: every focusable element gets a 2px accent outline through `:focus-visible`.
 - Magnetic pull on primary buttons and the cursor glow run only when `(pointer: fine) and (hover: hover)` matches, and never with reduced motion. This is checked in both CSS and JS.
-- `prefers-reduced-motion: reduce` turns off every transform, the cursor glow, smooth scrolling and sound. Only short colour and opacity changes remain.
+- `prefers-reduced-motion: reduce` turns off every transform, the cursor glow and smooth scrolling. Only short colour and opacity changes remain.
 
 ## Custom cursor
 
@@ -145,11 +167,9 @@ The soft glow that follows the mouse is a separate element (`.cursor-glow`) adde
 | `.wrap` | Centred container, max 72rem, side gutters | Header, rail, main, footer |
 | `.skip` | "Skip to content" link, visible on keyboard focus | Every page |
 | `.site-header`, `.brand`, `.site-nav` | Header bar, site name, main nav | Every page |
-| `.sound-toggle` | Sound on/off button | Header |
-| `.study-rail` | Numbered list of the 7 study pages | Study pages |
-| `.page-grid` | Two columns: text and illustration | Illustrated pages |
+| `.study-rail` | Row of the 7 study pages under the header (no numbers) | Study pages |
 | `.prose` | The main text column | Every page |
-| `.plate`, `.plate--plain` | Illustration panel; gradient-only variant | Illustrated pages |
+| `.reading` | Translucent navy panel that holds the page text over the background | Every page |
 | `.eyebrow` | Small uppercase label above the h1, with accent line | Every page |
 | `.lede` | Larger intro paragraph | Every page |
 | `.dim`, `.small`, `.cite` | Secondary text, smaller text, citation | Throughout |
