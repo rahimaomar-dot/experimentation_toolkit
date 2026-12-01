@@ -114,11 +114,11 @@ Uses the standard two-proportion formula at 80% power and 5% two-sided significa
 
 ### Indicator tiers (ab-test.html)
 
-`#tier-buttons button[data-tier]` switches the table in `#tier-box`. The text for each tier is in the `TIERS` object inside the script. Edit it there.
+`#tier-buttons button[data-tier]` switches the table in `#tier-box`. The text for each tier is in the `TIERS` object inside the script. Edit it there. An empty example (as for bronze) hides the "Taleemabad example" row.
 
 ### A/B design card (ab-test.html)
 
-`#design-card` is a form. Every input and select is saved to `localStorage` key `tk-card-v2` as the visitor types. `#card-progress` counts filled fields. `#card-reset` clears saved answers. The form never submits anywhere.
+`#design-card` is a form. Every input and select is saved to `localStorage` key `tk-card-v3` as the visitor types. `#card-progress` counts filled fields. `#card-reset` clears saved answers. The form never submits anywhere.
 
 ### Study chooser (tools.html)
 
@@ -149,7 +149,7 @@ The 40 schools are generated from a fixed seed, so everyone sees the same exampl
 
 | Key | Holds |
 | --- | --- |
-| `tk-card-v2` | A/B design card answers |
+| `tk-card-v3` | A/B design card answers |
 | `tk-ticks` | Protocol checklist ticks |
 
 Everything stays in the visitor's own browser. Nothing is sent anywhere.
