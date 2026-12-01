@@ -97,4 +97,4 @@ Current backgrounds:
 | Study lengths and sizes | Study page `.facts`, index.html `.study-list`, tools.html timelines, js/main.js `STUDIES` |
 | Effect-size labels (0.05 / 0.20 SD) | dictionary.html, js/main.js SD slider, protocols.html |
 | Balance thresholds (0.05 / 0.25 SD) | dictionary.html, protocols.html, js/main.js balance demo |
-| RCT worked example (98 / 188 / 62 schools) | rct.html and its calculator link |
+| RCT worked example (98 / 188 schools) | rct.html and its calculator link |
