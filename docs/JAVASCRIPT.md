@@ -56,14 +56,12 @@ Two-level cluster randomised trial (schools randomised, students tested) with ba
 | `#c-r2-school` (R2_S), `#c-r2-student` (R2_W) | Range inputs for the baseline covariates' R-squared at each level |
 | `#o-schools` ... `#o-target` | Live value next to each slider (same suffixes) |
 | `#c-power button[data-power]` | Power toggle. Exactly two options: 0.8 and 0.9. |
-| `#c-exact-t` | Checkbox. Off: M is fixed (2.80 or 3.24). On: t-based M with df = J - 2. |
-| `#r-m` | Shows the multiplier in use |
 | `#r-mde`, `#r-mde-s` | MDE (SD units) and the percentile sentence |
-| `#r-deff-unadj`, `#r-deff-adj`, `#r-deff-s` | Unadjusted and adjusted design effect side by side, and the adjusted ICC |
+| `#r-deff-adj`, `#r-deff-s` | Covariate-adjusted design effect and the adjusted ICC |
 | `#r-neff`, `#r-neff-s` | Effective sample size |
 | `#r-need`, `#r-need-s` | Schools needed for delta (even number) and the 10% drop-out buffer |
 
-Defaults: J = 100, n = 20, rho = 0.20, R2_S = 0.50, R2_W = 0.40, delta = 0.20, power = 80%, fixed multiplier. Fixed assumptions: P = 0.5 (so P(1 - P) = 0.25), two-sided alpha = 0.05, equal cluster size.
+Defaults: J = 100, n = 20, rho = 0.20, R2_S = 0.50, R2_W = 0.40, delta = 0.20, power = 80%. The page always uses the fixed multiplier (2.80 at 80%, 3.24 at 90%). `crt-math.js` still supports a t-based multiplier (`exactT: true`, df = J - 2) for engineers, but the page does not offer it. Fixed assumptions: P = 0.5 (so P(1 - P) = 0.25), two-sided alpha = 0.05, equal cluster size.
 
 Formulas, as implemented in `js/crt-math.js` (Bloom, Richburg-Hayes and Black, 2007; Dong and Maynard, 2013; Raudenbush and Bryk, 2002):
 
@@ -73,17 +71,17 @@ Formulas, as implemented in `js/crt-math.js` (Bloom, Richburg-Hayes and Black, 2
                                          t-based: Cornish-Fisher t quantiles with df = J - 2 (schools, not students)
 (3) rho_adj   = rho*(1-R2_S) / ( rho*(1-R2_S) + (1-rho)*(1-R2_W) )
 (4) DEFF_adj  = 1 + (n-1)*rho_adj
-(5) DEFF      = 1 + (n-1)*rho                          (unadjusted, shown for comparison)
+(5) DEFF      = 1 + (n-1)*rho                          (unadjusted; used in tests only, not shown)
 (6) N_eff     = J*n / DEFF_adj
 (7) J_needed  = (M^2 / delta^2) * ( rho*(1-R2_S) / (P*(1-P)) + (1-rho)*(1-R2_W) / (P*(1-P)*n) )
                 rounded up to an even number; buffer = J_needed * 1.10, rounded up to even
 ```
 
-With the t-based multiplier, M depends on J, so (7) is iterated until it settles.
+With the t-based multiplier (engineers only), M depends on J, so (7) is iterated until it settles.
 
 The percentile sentence uses the normal CDF of the MDE: a child at the 50th percentile who gains d SD moves to percentile 100 * Phi(d). (Phi(d/2) would understate the shift.)
 
-Worked check with the defaults: the bracket in (7) is 0.2*0.5/0.25 + 0.8*0.6/(0.25*20) = 0.496, so MDE at J = 100 is 2.80 * sqrt(0.00496) = 0.197 SD, and J_needed = 196 * 0.496 = 97.2, rounded up to 98 schools (108 with the buffer). Covariates lower the design effect from 4.8 to about 4.3.
+Worked check with the defaults: the bracket in (7) is 0.2*0.5/0.25 + 0.8*0.6/(0.25*20) = 0.496, so MDE at J = 100 is 2.80 * sqrt(0.00496) = 0.197 SD, and J_needed = 196 * 0.496 = 97.2, rounded up to 98 schools (108 with the buffer). The calculator shows the adjusted design effect, about 4.3 (4.8 before adjustment).
 
 **Unit tests.** `tests/crt-math.test.js` checks: the two multipliers; that with R2_S = R2_W = 0 formula (1) equals the unadjusted CRT MDE and (4) equals (5); the default values above; that 90% power raises MDE and J_needed; that raising either R-squared never raises MDE or J_needed; and that (7) inverts (1). Run:
 
@@ -91,7 +89,7 @@ Worked check with the defaults: the bracket in (7) is 0.2*0.5/0.25 + 0.8*0.6/(0.
 node tests/crt-math.test.js
 ```
 
-**Pre-filling from a link.** Any slider can be set from the URL with its ID minus the `c-` prefix, and `exact-t=1` ticks the t-based box:
+**Pre-filling from a link.** Any slider can be set from the URL with its ID minus the `c-` prefix:
 
 ```
 tools.html?schools=98&per-school=20&icc=0.2&r2-school=0.5&r2-student=0.4&target=0.2#calculator

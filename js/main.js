@@ -97,9 +97,7 @@
     var ids = ["schools", "per-school", "icc", "r2-school", "r2-student", "target"];
     var el = {};
     ids.forEach(function (id) { el[id] = $("#c-" + id); el[id].addEventListener("input", runCalc); });
-    var exactT = $("#c-exact-t");
-    exactT.addEventListener("change", runCalc);
-    var power = 0.8;  // only 0.8 or 0.9
+    var power = 0.8;  // only 0.8 or 0.9; multiplier M is fixed at 2.80 or 3.24
     $$("#c-power button").forEach(function (b) {
       b.addEventListener("click", function () {
         power = Number(b.dataset.power);
@@ -110,13 +108,12 @@
     // Presets via URL, for example tools.html?schools=98&r2-school=0.5#calculator
     var params = new URLSearchParams(location.search);
     ids.forEach(function (id) { if (params.has(id)) el[id].value = params.get(id); });
-    if (params.get("exact-t") === "1") exactT.checked = true;
 
     function readInputs() {
       return {
         J: +el.schools.value, n: +el["per-school"].value, rho: +el.icc.value,
         r2s: +el["r2-school"].value, r2w: +el["r2-student"].value,
-        delta: +el.target.value, power: power, exactT: exactT.checked
+        delta: +el.target.value, power: power, exactT: false
       };
     }
     function runCalc() {
@@ -128,17 +125,12 @@
       $("#o-r2-student").textContent = p.r2w.toFixed(2);
       $("#o-target").textContent = p.delta.toFixed(2) + " SD";
 
-      var M = CRT.multiplier(p.power, p.exactT, p.J);         // formula 2
-      $("#r-m").textContent = "M = " + M.toFixed(2) + (p.exactT ? " (t-based, df = " + (p.J - 2) + ")" : " (1.96 + " + CRT.Z_POWER[String(p.power)].toFixed(2) + ")");
-
       var mde = CRT.mde(p);                                   // formula 1
       $("#r-mde").textContent = mde.toFixed(2) + " SD";
       $("#r-mde-s").textContent = "A child in the middle moves to about the " + ordinal(Math.round(CRT.normalCdf(mde) * 100)) + " percentile";
 
-      var dU = CRT.deffUnadjusted(p), dA = CRT.deffAdjusted(p); // formulas 5 and 4
-      $("#r-deff-unadj").textContent = dU.toFixed(1);
-      $("#r-deff-adj").textContent = dA.toFixed(1);
-      $("#r-deff-s").textContent = "Adjusted ICC " + CRT.rhoAdjusted(p).toFixed(2) + " (unadjusted " + p.rho.toFixed(2) + ")"; // formula 3
+      $("#r-deff-adj").textContent = CRT.deffAdjusted(p).toFixed(1);  // formula 4
+      $("#r-deff-s").textContent = "Adjusted for the baseline covariates; adjusted ICC " + CRT.rhoAdjusted(p).toFixed(2); // formula 3
 
       var nEff = CRT.effectiveN(p);                           // formula 6
       $("#r-neff").textContent = fmt(Math.round(nEff));
