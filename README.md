@@ -38,7 +38,9 @@ The site deploys to Vercel as-is. Step-by-step instructions: [docs/DEPLOY-VERCEL
 ├── references.html       All sources, grouped by page, with DOIs
 ├── 404.html              Not-found page (Vercel serves it automatically)
 ├── css/style.css         The only stylesheet. Design tokens at the top.
-├── js/main.js            The only script. Cursor glow and all interactive tools.
+├── js/main.js            Cursor glow and all interactive tools
+├── js/crt-math.js        Power maths for the MDE calculator (tools page only)
+├── tests/                Unit tests for the calculator: node tests/crt-math.test.js
 ├── assets/
 │   ├── fonts/            Newsreader + Public Sans (woff2) and their OFL licences
 │   ├── bg/               Full-page ocean backgrounds, one per page (WebP, 1600 px wide)

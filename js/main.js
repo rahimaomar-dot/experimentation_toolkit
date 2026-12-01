@@ -56,8 +56,6 @@
     return s * y;
   }
   function phi(z) { return 0.5 * (1 + erf(z / Math.SQRT2)); }
-  // Cornish-Fisher approximation of the t quantile from the normal quantile
-  function tq(z, df) { return z + (z * z * z + z) / (4 * df) + (5 * Math.pow(z, 5) + 16 * z * z * z + 3 * z) / (96 * df * df); }
   function ordinal(n) { var s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
 
   /* ---------- Dictionary: SD slider ---------- */
@@ -90,12 +88,18 @@
     });
   }
 
-  /* ---------- MDE calculator (school-randomised designs) ---------- */
+  /* ---------- MDE calculator: two-level CRT with covariate adjustment ----------
+     All maths lives in js/crt-math.js (window.CRTMath) and is unit-tested in
+     tests/crt-math.test.js. This block only reads inputs and writes outputs. */
   var calc = $("#mde-calc");
-  if (calc) {
+  if (calc && window.CRTMath) {
+    var CRT = window.CRTMath;
     var ids = ["schools", "per-school", "icc", "r2-school", "r2-student", "target"];
-    var el = {}; ids.forEach(function (id) { el[id] = $("#c-" + id); el[id].addEventListener("input", runCalc); });
-    var power = 0.8;
+    var el = {};
+    ids.forEach(function (id) { el[id] = $("#c-" + id); el[id].addEventListener("input", runCalc); });
+    var exactT = $("#c-exact-t");
+    exactT.addEventListener("change", runCalc);
+    var power = 0.8;  // only 0.8 or 0.9
     $$("#c-power button").forEach(function (b) {
       b.addEventListener("click", function () {
         power = Number(b.dataset.power);
@@ -103,28 +107,54 @@
         runCalc();
       });
     });
-    var mult = function (J) { var df = Math.max(J - 2, 2), zb = power === 0.8 ? 0.8416 : 1.2816; return tq(1.96, df) + tq(zb, df); };
-    // Allow presets via URL, for example tools.html?schools=98#calculator
+    // Presets via URL, for example tools.html?schools=98&r2-school=0.5#calculator
     var params = new URLSearchParams(location.search);
     ids.forEach(function (id) { if (params.has(id)) el[id].value = params.get(id); });
+    if (params.get("exact-t") === "1") exactT.checked = true;
+
+    function readInputs() {
+      return {
+        J: +el.schools.value, n: +el["per-school"].value, rho: +el.icc.value,
+        r2s: +el["r2-school"].value, r2w: +el["r2-student"].value,
+        delta: +el.target.value, power: power, exactT: exactT.checked
+      };
+    }
     function runCalc() {
-      var J = +el.schools.value, m = +el["per-school"].value, r = +el.icc.value, b = +el["r2-school"].value, s = +el["r2-student"].value, T = +el.target.value, P = 0.25;
-      var v = (r * (1 - b) + (1 - r) * (1 - s) / m) / P;
-      var mde = mult(J) * Math.sqrt(v / J);
-      $("#o-schools").textContent = J; $("#o-per-school").textContent = m; $("#o-icc").textContent = r.toFixed(2);
-      $("#o-r2-school").textContent = b.toFixed(2); $("#o-r2-student").textContent = s.toFixed(2); $("#o-target").textContent = T.toFixed(2) + " SD";
+      var p = readInputs();
+      $("#o-schools").textContent = p.J;
+      $("#o-per-school").textContent = p.n;
+      $("#o-icc").textContent = p.rho.toFixed(2);
+      $("#o-r2-school").textContent = p.r2s.toFixed(2);
+      $("#o-r2-student").textContent = p.r2w.toFixed(2);
+      $("#o-target").textContent = p.delta.toFixed(2) + " SD";
+
+      var M = CRT.multiplier(p.power, p.exactT, p.J);         // formula 2
+      $("#r-m").textContent = "M = " + M.toFixed(2) + (p.exactT ? " (t-based, df = " + (p.J - 2) + ")" : " (1.96 + " + CRT.Z_POWER[String(p.power)].toFixed(2) + ")");
+
+      var mde = CRT.mde(p);                                   // formula 1
       $("#r-mde").textContent = mde.toFixed(2) + " SD";
-      $("#r-mde-s").textContent = "A child in the middle moves to about the " + ordinal(Math.round(phi(mde) * 100)) + " percentile";
-      var de = 1 + (m - 1) * r;
-      $("#r-de").textContent = de.toFixed(1);
-      $("#r-de-s").textContent = fmt(J * m) + " students count like " + fmt(Math.round(J * m / de)) + " independent ones";
-      var Jn = 40; for (var i = 0; i < 25; i++) { Jn = Math.pow(mult(Jn), 2) * v / (T * T); }
-      Jn = Math.max(4, Math.ceil(Jn / 2) * 2);
-      $("#r-need").textContent = fmt(Jn);
-      $("#r-need-s").textContent = "schools for " + T.toFixed(2) + " SD; about " + fmt(Math.ceil(Jn * 1.1 / 2) * 2) + " with a 10% drop-out buffer";
+      $("#r-mde-s").textContent = "A child in the middle moves to about the " + ordinal(Math.round(CRT.normalCdf(mde) * 100)) + " percentile";
+
+      var dU = CRT.deffUnadjusted(p), dA = CRT.deffAdjusted(p); // formulas 5 and 4
+      $("#r-deff-unadj").textContent = dU.toFixed(1);
+      $("#r-deff-adj").textContent = dA.toFixed(1);
+      $("#r-deff-s").textContent = "Adjusted ICC " + CRT.rhoAdjusted(p).toFixed(2) + " (unadjusted " + p.rho.toFixed(2) + ")"; // formula 3
+
+      var nEff = CRT.effectiveN(p);                           // formula 6
+      $("#r-neff").textContent = fmt(Math.round(nEff));
+      $("#r-neff-s").textContent = fmt(p.J * p.n) + " students tested count like " + fmt(Math.round(nEff)) + " independent ones";
+
+      var need = CRT.schoolsNeeded(p);                        // formula 7
+      $("#r-need").textContent = fmt(need.even);
+      $("#r-need-s").textContent = "schools for " + p.delta.toFixed(2) + " SD; " + fmt(need.withBuffer) + " with a 10% drop-out buffer";
     }
     runCalc();
   }
+
+  /* Tooltips: Escape closes one that is open from keyboard focus */
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && document.activeElement && document.activeElement.classList.contains("tip-btn")) document.activeElement.blur();
+  });
 
   /* ---------- A/B sample size (yes/no outcome) ---------- */
   var abBase = $("#ab-base");

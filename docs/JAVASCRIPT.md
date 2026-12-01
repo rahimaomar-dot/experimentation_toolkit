@@ -1,6 +1,9 @@
 # JavaScript
 
-All behaviour lives in `js/main.js`: one file, no dependencies, wrapped in a single function so nothing leaks into the global scope. It is loaded with `defer` on every page.
+Behaviour lives in two files, both without dependencies:
+
+- `js/main.js`: every interactive feature. Wrapped in a single function so nothing leaks into the global scope. Loaded with `defer` on every page.
+- `js/crt-math.js`: the power calculations for the MDE calculator, as pure functions (no page access). Loaded only on `tools.html`, before `main.js`, and exposed as `window.CRTMath`. Node can `require()` it, which is how the unit tests run.
 
 Each feature starts by looking for its elements. If they are not on the page, the feature does nothing. That is why one script can serve all pages.
 
@@ -16,7 +19,6 @@ The site reads fully without JavaScript. Only the tools and the cursor glow need
 | `$(selector)`, `$$(selector)` | Query one element or all elements |
 | `fmt(n)` | Number with thousands separators |
 | `erf`, `phi` | Normal distribution, used to turn SD effects into percentiles |
-| `tq(z, df)` | Converts a normal quantile to an approximate t quantile (Cornish-Fisher) |
 | `ordinal(n)` | 58 becomes "58th" |
 
 ## Features and the elements they use
@@ -45,33 +47,61 @@ Size labels follow Kraft (2020): under 0.05 small, 0.05 to 0.20 medium, 0.20 or 
 
 ### MDE and sample-size calculator (tools.html)
 
+Two-level cluster randomised trial (schools randomised, students tested) with baseline covariate adjustment. The maths is in `js/crt-math.js`; the block in `main.js` only reads inputs and writes outputs.
+
 | ID | Role |
 | --- | --- |
-| `#mde-calc` | Wrapper. The feature runs only if this exists. |
-| `#c-schools`, `#c-per-school`, `#c-icc`, `#c-r2-school`, `#c-r2-student`, `#c-target` | Range inputs |
+| `#mde-calc` | Wrapper. The feature runs only if this exists and `window.CRTMath` is loaded. |
+| `#c-schools` (J), `#c-per-school` (n), `#c-icc` (rho), `#c-target` (delta) | Range inputs |
+| `#c-r2-school` (R2_S), `#c-r2-student` (R2_W) | Range inputs for the baseline covariates' R-squared at each level |
 | `#o-schools` ... `#o-target` | Live value next to each slider (same suffixes) |
-| `#c-power button[data-power]` | 80% / 90% toggle (`aria-pressed`) |
-| `#r-mde`, `#r-mde-s` | MDE result and its percentile sentence |
-| `#r-de`, `#r-de-s` | Design effect and effective sample size |
-| `#r-need`, `#r-need-s` | Schools needed for the target effect, plus a 10% drop-out buffer |
+| `#c-power button[data-power]` | Power toggle. Exactly two options: 0.8 and 0.9. |
+| `#c-exact-t` | Checkbox. Off: M is fixed (2.80 or 3.24). On: t-based M with df = J - 2. |
+| `#r-m` | Shows the multiplier in use |
+| `#r-mde`, `#r-mde-s` | MDE (SD units) and the percentile sentence |
+| `#r-deff-unadj`, `#r-deff-adj`, `#r-deff-s` | Unadjusted and adjusted design effect side by side, and the adjusted ICC |
+| `#r-neff`, `#r-neff-s` | Effective sample size |
+| `#r-need`, `#r-need-s` | Schools needed for delta (even number) and the 10% drop-out buffer |
 
-Formula (Bloom, Richburg-Hayes and Black, 2007), with an even split (P = 0.5):
+Defaults: J = 100, n = 20, rho = 0.20, R2_S = 0.50, R2_W = 0.40, delta = 0.20, power = 80%, fixed multiplier. Fixed assumptions: P = 0.5 (so P(1 - P) = 0.25), two-sided alpha = 0.05, equal cluster size.
+
+Formulas, as implemented in `js/crt-math.js` (Bloom, Richburg-Hayes and Black, 2007; Dong and Maynard, 2013; Raudenbush and Bryk, 2002):
 
 ```
-MDE = M × sqrt( ICC·(1 − R²school) / (P(1−P)·J)  +  (1 − ICC)·(1 − R²student) / (P(1−P)·J·m) )
-M   = t(0.975, J−2) + t(power, J−2)
-Design effect = 1 + (m − 1) × ICC
+(1) MDE       = M * sqrt( rho*(1-R2_S) / (P*(1-P)*J) + (1-rho)*(1-R2_W) / (P*(1-P)*J*n) )
+(2) M         = t_alpha/2 + t_power      fixed: 1.96 + 0.84 = 2.80 (80%), 1.96 + 1.28 = 3.24 (90%)
+                                         t-based: Cornish-Fisher t quantiles with df = J - 2 (schools, not students)
+(3) rho_adj   = rho*(1-R2_S) / ( rho*(1-R2_S) + (1-rho)*(1-R2_W) )
+(4) DEFF_adj  = 1 + (n-1)*rho_adj
+(5) DEFF      = 1 + (n-1)*rho                          (unadjusted, shown for comparison)
+(6) N_eff     = J*n / DEFF_adj
+(7) J_needed  = (M^2 / delta^2) * ( rho*(1-R2_S) / (P*(1-P)) + (1-rho)*(1-R2_W) / (P*(1-P)*n) )
+                rounded up to an even number; buffer = J_needed * 1.10, rounded up to even
 ```
 
-J is the number of schools and m is students per school. "Schools needed" solves the same formula for J, iterating because M depends on J, and rounds up to an even number.
+With the t-based multiplier, M depends on J, so (7) is iterated until it settles.
 
-**Pre-filling from a link.** Any slider can be set from the URL with its ID minus the `c-` prefix:
+The percentile sentence uses the normal CDF of the MDE: a child at the 50th percentile who gains d SD moves to percentile 100 * Phi(d). (Phi(d/2) would understate the shift.)
+
+Worked check with the defaults: the bracket in (7) is 0.2*0.5/0.25 + 0.8*0.6/(0.25*20) = 0.496, so MDE at J = 100 is 2.80 * sqrt(0.00496) = 0.197 SD, and J_needed = 196 * 0.496 = 97.2, rounded up to 98 schools (108 with the buffer). Covariates lower the design effect from 4.8 to about 4.3.
+
+**Unit tests.** `tests/crt-math.test.js` checks: the two multipliers; that with R2_S = R2_W = 0 formula (1) equals the unadjusted CRT MDE and (4) equals (5); the default values above; that 90% power raises MDE and J_needed; that raising either R-squared never raises MDE or J_needed; and that (7) inverts (1). Run:
+
+```
+node tests/crt-math.test.js
+```
+
+**Pre-filling from a link.** Any slider can be set from the URL with its ID minus the `c-` prefix, and `exact-t=1` ticks the t-based box:
 
 ```
 tools.html?schools=98&per-school=20&icc=0.2&r2-school=0.5&r2-student=0.4&target=0.2#calculator
 ```
 
 The RCT page uses this link for its worked example.
+
+### Tooltips
+
+`.tip` holds a `.tip-btn` button and a `.tip-text` element with `role="tooltip"`, linked by `aria-describedby`. The text shows on hover and on focus (CSS). Pressing Escape while the button has focus closes it (`main.js`).
 
 ### A/B sample size (ab-test.html)
 
@@ -132,4 +162,4 @@ Everything stays in the visitor's own browser. Nothing is sent anywhere.
 2. Open DevTools and check the Console has no errors.
 3. Try the feature with the keyboard only (Tab, Space, Enter, arrow keys on sliders).
 4. In DevTools, open Rendering and emulate `prefers-reduced-motion: reduce`. Check that nothing moves.
-5. Run `node --check js/main.js` if you have Node installed.
+5. If you have Node installed, run `node --check js/main.js` and, after any change to the calculator maths, `node tests/crt-math.test.js`.

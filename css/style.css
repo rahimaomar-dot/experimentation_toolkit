@@ -424,7 +424,24 @@ caption { text-align: left; padding: var(--s-1) var(--s-2); color: var(--text-di
 input[type="range"] { width: 100%; accent-color: var(--accent); cursor: var(--cursor-pointer); }
 .results { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-2); margin-top: var(--s-3); }
 @media (min-width: 40rem) { .results { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 40rem) { .results--quad { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-3); } }
 .result { border-top: var(--border) solid var(--line); padding-top: var(--s-1); }
+.result .pair { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); }
+.check-inline { display: flex; align-items: center; gap: var(--s-1); font-size: var(--fs-sm); color: var(--text); cursor: var(--cursor-pointer); }
+.check-inline input { width: var(--s-2); height: var(--s-2); accent-color: var(--accent); cursor: var(--cursor-pointer); }
+
+/* Tooltip: shows on hover or keyboard focus; Escape closes it (js/main.js) */
+.tip { position: relative; display: inline-block; }
+.tip-btn { font-size: var(--fs-xs); padding: 0 var(--s-1); }
+.tip-text {
+  position: absolute; left: 0; top: calc(100% + var(--s-1)); z-index: 30;
+  width: max-content; max-width: min(24rem, 80vw);
+  background: var(--bg-deep); color: var(--text);
+  border: var(--border) solid var(--line-strong); border-radius: var(--radius);
+  padding: var(--s-1) var(--s-2); font-size: var(--fs-sm); line-height: var(--lh-lede);
+  visibility: hidden; opacity: 0; transition: opacity var(--dur) var(--ease);
+}
+.tip:hover .tip-text, .tip-btn:focus + .tip-text { visibility: visible; opacity: 1; }
 .result .k { font-size: var(--fs-xs); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--text-dim); }
 .result .v { font-family: var(--font-display); font-size: var(--fs-xl); line-height: var(--lh-tight); font-variant-numeric: tabular-nums; }
 .result .s { font-size: var(--fs-sm); color: var(--text-dim); }

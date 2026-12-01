@@ -10,6 +10,7 @@
 <link rel="preload" href="assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<script src="js/crt-math.js" defer></script>
 <script src="js/main.js" defer></script>
 </head>
 <body data-page="tools">
@@ -31,23 +32,25 @@
 <p class="lede">A calculator for school-randomised studies, a study chooser, and the timelines for every design.</p>
 
 <h2 id="calculator">Sample size and MDE calculator</h2>
-<p class="dim">For studies that randomise whole schools. Move the sliders and watch the smallest detectable effect change. <span class="cite">(Bloom, Richburg-Hayes and Black, 2007; Dong and Maynard, 2013)</span></p>
+<p class="dim">For studies that randomise whole schools and use a baseline test as a covariate. Move the sliders and every result updates. <span class="tip"><button type="button" class="tip-btn" aria-describedby="mde-tip">Formula source</button><span class="tip-text" role="tooltip" id="mde-tip">Covariate-adjusted minimum detectable effect for two-level cluster randomised trials: Bloom, Richburg-Hayes and Black (2007), Evaluation Review; Dong and Maynard (2013), PowerUp!, Journal of Research on Educational Effectiveness.</span></span></p>
 <div class="panel" id="mde-calc">
 <div class="controls">
-<div class="control"><label for="c-schools">Schools in the study <output id="o-schools" for="c-schools"></output></label><input type="range" id="c-schools" min="10" max="300" step="2" value="98"></div>
-<div class="control"><label for="c-per-school">Students tested per school <output id="o-per-school" for="c-per-school"></output></label><input type="range" id="c-per-school" min="5" max="60" step="1" value="20"></div>
-<div class="control"><label for="c-icc">ICC <output id="o-icc" for="c-icc"></output></label><input type="range" id="c-icc" min="0.02" max="0.5" step="0.01" value="0.2"></div>
-<div class="control"><label for="c-r2-school">Baseline R&sup2;, school level <output id="o-r2-school" for="c-r2-school"></output></label><input type="range" id="c-r2-school" min="0" max="0.9" step="0.05" value="0.5"></div>
-<div class="control"><label for="c-r2-student">Baseline R&sup2;, student level <output id="o-r2-student" for="c-r2-student"></output></label><input type="range" id="c-r2-student" min="0" max="0.9" step="0.05" value="0.4"></div>
-<div class="control"><label for="c-target">Target effect <output id="o-target" for="c-target"></output></label><input type="range" id="c-target" min="0.05" max="0.5" step="0.01" value="0.2"></div>
+<div class="control"><label for="c-schools">Schools in the study (J) <output id="o-schools" for="c-schools"></output></label><input type="range" id="c-schools" min="10" max="300" step="2" value="100"></div>
+<div class="control"><label for="c-per-school">Students tested per school (n) <output id="o-per-school" for="c-per-school"></output></label><input type="range" id="c-per-school" min="5" max="60" step="1" value="20"></div>
+<div class="control"><label for="c-icc">ICC (&rho;) <output id="o-icc" for="c-icc"></output></label><input type="range" id="c-icc" min="0.02" max="0.5" step="0.01" value="0.2"></div>
+<div class="control"><label for="c-target">Target effect (&delta;) <output id="o-target" for="c-target"></output></label><input type="range" id="c-target" min="0.05" max="0.5" step="0.01" value="0.2"></div>
+<div class="control"><label for="c-r2-school"><span>School-level R&sup2; (R&sup2;<sub>S</sub>)</span> <output id="o-r2-school" for="c-r2-school"></output></label><input type="range" id="c-r2-school" min="0" max="0.9" step="0.05" value="0.5"></div>
+<div class="control"><label for="c-r2-student"><span>Student-level R&sup2; (R&sup2;<sub>W</sub>)</span> <output id="o-r2-student" for="c-r2-student"></output></label><input type="range" id="c-r2-student" min="0" max="0.9" step="0.05" value="0.4"></div>
 <div class="control control--stack"><span class="small dim" id="power-label">Power</span><div class="segmented" id="c-power" role="group" aria-labelledby="power-label"><button type="button" data-power="0.8" aria-pressed="true">80%</button><button type="button" data-power="0.9" aria-pressed="false">90%</button></div></div>
+<div class="control control--stack"><span class="small dim">Multiplier</span><label class="check-inline" for="c-exact-t"><input type="checkbox" id="c-exact-t"> Use t-based multiplier (df = J &minus; 2)</label><span class="small dim" id="r-m" aria-live="polite"></span></div>
 </div>
-<div class="results" aria-live="polite">
+<div class="results results--quad" aria-live="polite">
 <div class="result"><div class="k">MDE</div><div class="v" id="r-mde"></div><div class="s" id="r-mde-s"></div></div>
-<div class="result"><div class="k">Design effect</div><div class="v" id="r-de"></div><div class="s" id="r-de-s"></div></div>
+<div class="result"><div class="k">Design effect</div><div class="pair"><div><div class="v" id="r-deff-unadj"></div><div class="s">unadjusted</div></div><div><div class="v" id="r-deff-adj"></div><div class="s">adjusted for baseline</div></div></div><div class="s" id="r-deff-s"></div></div>
+<div class="result"><div class="k">Effective sample size</div><div class="v" id="r-neff"></div><div class="s" id="r-neff-s"></div></div>
 <div class="result"><div class="k">Schools needed</div><div class="v" id="r-need"></div><div class="s" id="r-need-s"></div></div>
 </div>
-<p class="small dim">Even split between arms, 5 percent significance, two-sided test. See <a href="dictionary.html#mde">MDE</a> and <a href="dictionary.html#icc">ICC</a> in the dictionary.</p>
+<p class="small dim">Even split between arms (P = 0.5), two-sided 5 percent significance, the same number of students tested in every school. R&sup2; comes from your baseline test or past data. See <a href="dictionary.html#mde">MDE</a>, <a href="dictionary.html#icc">ICC</a>, <a href="dictionary.html#r-squared">R-squared</a>, <a href="dictionary.html#r2-school">school-level R&sup2;</a> and <a href="dictionary.html#r2-student">student-level R&sup2;</a> in the dictionary.</p>
 </div>
 
 <h2 id="chooser">Which study do I need?</h2>

@@ -1,6 +1,6 @@
 # Architecture
 
-The site is 13 hand-editable HTML files that share one stylesheet and one script. There is no templating engine, so shared parts (header, study rail, footer) are copied into each file. HTML comments mark where they start and end.
+The site is 13 hand-editable HTML files that share one stylesheet and one main script (the tools page also loads `js/crt-math.js`). There is no templating engine, so shared parts (header, study rail, footer) are copied into each file. HTML comments mark where they start and end.
 
 ## Why separate pages, not a single-page app
 
@@ -18,6 +18,7 @@ The site is 13 hand-editable HTML files that share one stylesheet and one script
   <title>Page name | Experimentation Toolkit</title>
   <meta name="description" content="...">            <!-- unique per page -->
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/crt-math.js" defer></script>   <!-- tools.html only -->
   <script src="js/main.js" defer></script>
 </head>
 <body data-page="ab">                                <!-- sets the page accent colour and background -->
