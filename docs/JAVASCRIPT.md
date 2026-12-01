@@ -114,7 +114,7 @@ Uses the standard two-proportion formula at 80% power and 5% two-sided significa
 
 ### Indicator tiers (ab-test.html)
 
-`#tier-buttons button[data-tier]` switches the table in `#tier-box`. The text for each tier is in the `TIERS` object inside the script. Edit it there. An empty example (as for bronze) hides the "Taleemabad example" row.
+`#tier-buttons button[data-tier]` switches the table in `#tier-box`. The text for each tier is in the `TIERS` object inside the script. Edit it there. An empty example hides the "Taleemabad example" row.
 
 ### A/B design card (ab-test.html)
 

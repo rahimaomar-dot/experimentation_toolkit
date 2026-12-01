@@ -188,7 +188,7 @@
     var TIERS = {
       gold: ["Gold", "Learning outcome closest to impact", "EGRA, EGMA or ASER score at baseline and endline", "Measures learning directly", "Slower, and needs a test round"],
       silver: ["Silver", "Mid-term change in practice or behaviour", "Teacher's classroom practice score from an observation; share of lessons taught with the lesson plan", "Closer to learning than usage", "Noisier, and needs trained observers"],
-      bronze: ["Bronze", "Outputs and short-term use", "", "Real time, free, and covers everyone", "Measures use, not learning"]  // no example by design
+      bronze: ["Bronze", "Outputs and short-term use", "App logins, videos opened, quizzes completed", "Real time, free, and covers everyone", "Measures use, not learning"]
     };
     var showTier = function (k) {
       var d = TIERS[k];
