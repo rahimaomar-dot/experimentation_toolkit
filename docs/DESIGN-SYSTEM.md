@@ -12,25 +12,26 @@ These six colours come from the designer's palette (`visuals/1.png` in the origi
 
 | Token | Value | Used for |
 | --- | --- | --- |
-| `--ocean-900` | `#0d225f` | Page background, dark text on the light footer |
+| `--ocean-900` | `#0d225f` | Page background, dark text on accent-filled buttons |
 | `--ocean-700` | `#284496` | Middle of the gradients |
 | `--ocean-500` | `#637dc8` | Gradients only (too dark for text on the background) |
 | `--ocean-400` | `#7295d1` | Gradients |
-| `--ocean-300` | `#7eace7` | Top of the footer gradient |
-| `--ocean-200` | `#a1d4f5` | Bottom of the footer gradient, home accent |
+| `--ocean-300` | `#7eace7` | Gradients |
+| `--ocean-200` | `#a1d4f5` | Gradients, home accent |
 
 ### Surfaces and text
 
 | Token | Value | Contrast on `--bg` | Used for |
 | --- | --- | --- | --- |
 | `--bg` | `var(--ocean-900)` | n/a | Body background. Never changes per page. |
-| `--bg-deep` | `#0a1b4d` | n/a | Form inputs |
+| `--bg-deep` | `#0a1b4d` | n/a | Form inputs, footer |
 | `--surface` / `--surface-strong` | translucent light blue | n/a | Panels, table headers, buttons |
 | `--line` / `--line-strong` | translucent light blue | n/a | Borders and dividers |
 | `--text` | `#e8f1fa` | 13.0 : 1 | Body text |
 | `--text-dim` | `#b9cbe2` | 9.0 : 1 | Secondary text, labels, citations |
-| `--text-on-light` | `var(--ocean-900)` | 6.3 : 1 or better on the footer | Footer text, text on accent-filled buttons |
-| `--veil` | translucent navy | n/a | Header background |
+| `--text-on-light` | `var(--ocean-900)` | 6.3 : 1 or better on every accent | Text on accent-filled buttons, skip link and text selection |
+| `--veil` | translucent navy | n/a | Header and study rail background |
+| `--footer-bg` | `var(--bg-deep)` | n/a | Solid dark navy footer |
 
 Semantic colours (`--good`, `--warn`, `--bad` and their `-bg` tints) appear only in status chips, and always with a word ("Good", "Adjust", "Problem"). Tier colours (`--gold`, `--silver`, `--bronze`) appear only in tier labels, also always with a word.
 
@@ -193,7 +194,7 @@ The soft glow that follows the mouse is a separate element (`.cursor-glow`) adde
 | `.search`, `.az`, `.terms`, `.term` | Dictionary search, jump links, entries | Dictionary, references |
 | `.refs` | Reference list | Study pages, references |
 | `.pager`, `.pager .next` | Previous and next page links | Study pages, protocols |
-| `.surface-band`, `.site-footer`, `.foot-title` | Gradient band and light footer | Every page |
+| `.site-footer`, `.foot-title` | Dark navy footer and its title | Every page |
 | `.cursor-glow` | Pointer-following glow (added by JS) | Every page |
 | `.visually-hidden` | Hidden visually, read by screen readers | Available |
 

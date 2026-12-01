@@ -14,7 +14,7 @@
      7. Components       facts, study list, tables, tiers, chips, notes,
                          panels, calculators, forms, checklists, chooser,
                          dictionary, references, pager
-     8. Footer           surface band and footer
+     8. Footer           dark navy footer
      9. Cursor glow      pointer-following glow (fine pointers only)
     10. Reduced motion   overrides for prefers-reduced-motion
    ========================================================================== */
@@ -63,12 +63,13 @@
   --line-strong: rgba(161, 212, 245, 0.32);
   --text: #e8f1fa;          /* 13.0:1 on --bg */
   --text-dim: #b9cbe2;      /* 9.0:1 on --bg */
-  --text-on-light: var(--ocean-900); /* 6.3:1 or better on the light footer */
+  --text-on-light: var(--ocean-900); /* dark text on accent-filled buttons and selection */
   --glow-soft: rgba(126, 172, 231, 0.35);
   --glow-core: rgba(40, 68, 150, 0.45);
   --glow-mid: rgba(40, 68, 150, 0.12);
   --glow-edge: rgba(40, 68, 150, 0);
   --veil: rgba(10, 27, 77, 0.78);
+  --footer-bg: var(--bg-deep);
 
   /* Semantic (always paired with a word, never colour alone) */
   --good: #9fe0b8;
@@ -482,16 +483,17 @@ input[type="range"] { width: 100%; accent-color: var(--accent); cursor: var(--cu
 .pager a:hover span { color: var(--accent); }
 .pager .next { text-align: right; margin-left: auto; transform-origin: right center; }
 
-/* Footer: the page rises to the surface */
-.surface-band { height: var(--s-12); background: linear-gradient(180deg, var(--bg) 0%, var(--ocean-700) 45%, var(--ocean-300) 100%); }
-.site-footer { background: linear-gradient(180deg, var(--ocean-300) 0%, var(--ocean-200) 100%); color: var(--text-on-light); padding: var(--s-4) 0 var(--s-6); }
+/* Footer: solid dark navy bar */
+.site-footer {
+  background: var(--footer-bg);
+  border-top: var(--border) solid var(--line);
+  color: var(--text-dim);
+  padding: var(--s-4) 0 var(--s-6);
+}
 .site-footer .wrap { display: grid; gap: var(--s-2); }
 @media (min-width: 48rem) { .site-footer .wrap { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: end; } }
-.site-footer a { color: var(--text-on-light); text-decoration-color: var(--text-on-light); }
-.site-footer a:hover { color: var(--text-on-light); text-shadow: 0 0 var(--s-1) var(--ocean-200); }
-.site-footer :focus-visible { outline-color: var(--text-on-light); }
 .site-footer p { margin: 0; font-size: var(--fs-sm); }
-.site-footer .foot-title { font-family: var(--font-display); font-size: var(--fs-md); }
+.site-footer .foot-title { font-family: var(--font-display); font-size: var(--fs-md); color: var(--text); }
 
 /* Cursor glow: follows a fine pointer only */
 .cursor-glow { display: none; }
@@ -509,7 +511,7 @@ input[type="range"] { width: 100%; accent-color: var(--accent); cursor: var(--cu
   }
   .cursor-glow.is-on { opacity: 1; }
 }
-main, .study-rail, .site-footer, .surface-band { position: relative; z-index: 1; }
+main, .study-rail, .site-footer { position: relative; z-index: 1; }
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {

@@ -37,7 +37,6 @@ The site is 13 hand-editable HTML files that share one stylesheet and one script
 <!-- END PAGE CONTENT -->
 
 <!-- SHARED BLOCK: footer -->
-<div class="surface-band" aria-hidden="true"></div>
 <footer class="site-footer"> ... </footer>
 <!-- END SHARED BLOCK: footer -->
 </body>
