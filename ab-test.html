@@ -72,27 +72,6 @@
 <div class="row"><p id="card-progress" class="progress" aria-live="polite"></p><button type="button" id="card-reset">Clear my answers</button></div>
 </form>
 
-<h2>How many students?</h2>
-<div class="panel">
-<h3>Sample size for a yes or no outcome</h3>
-<p>Use this when the result for each student is a simple yes or no, such as "Did the child finish this week's quiz?"</p>
-<ul>
-<li><strong>Current rate (A):</strong> out of every 100 students, how many say "yes" today, with the programme as it is now (version A). If 20 out of 100 children finish the weekly quiz now, set it to 20%. Take this number from the last few weeks of app or school data.</li>
-<li><strong>Change worth detecting:</strong> the smallest rise that would make you switch to version B. With a current rate of 20%, +5 points means going from 20 to 25 children out of 100.</li>
-</ul>
-<div class="controls">
-<div class="control"><label for="ab-base">Current rate (A) <output id="ab-base-out" for="ab-base"></output></label><input type="range" id="ab-base" min="0.05" max="0.9" step="0.01" value="0.20"></div>
-<div class="control"><label for="ab-lift">Change worth detecting <output id="ab-lift-out" for="ab-lift"></output></label><input type="range" id="ab-lift" min="0.01" max="0.2" step="0.01" value="0.05"></div>
-</div>
-<div class="results" aria-live="polite">
-<div class="result"><div class="k">Per arm</div><div class="v" id="ab-n"></div><div class="s">students in each group (A and B), 80% power, 5% significance</div></div>
-<div class="result"><div class="k">Total</div><div class="v" id="ab-total"></div><div class="s">both groups together; add 10 to 20% for drop-out</div></div>
-<div class="result"><div class="k">Quick rule</div><div class="v" id="ab-rule"></div><div class="s">a rough check you can do by hand</div></div>
-</div>
-<p><strong>What is the quick rule?</strong> A shortcut for checking the number on paper, without the calculator. Multiply 16 by the current rate and by one minus that rate, then divide by the change squared. Write the rates as decimals: 20% is 0.20 and 5 points is 0.05. Example: 16 &times; 0.20 &times; 0.80 &divide; (0.05 &times; 0.05) = 1,024 students in each group. It lands close to the "Per arm" figure. Use it to sense-check a plan, and use "Per arm" for the real study.</p>
-<p class="small dim">These numbers are for students randomised one by one. Randomising whole schools needs more, because of the <a href="dictionary.html#icc">ICC</a>. <span class="cite">(Kohavi et al., 2009)</span></p>
-</div>
-
 <h2>Timeline rules</h2>
 <ul>
 <li>Run whole weeks only, because school use differs by weekday.</li>

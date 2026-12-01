@@ -148,22 +148,6 @@
     if (e.key === "Escape" && document.activeElement && document.activeElement.classList.contains("tip-btn")) document.activeElement.blur();
   });
 
-  /* ---------- A/B sample size (yes/no outcome) ---------- */
-  var abBase = $("#ab-base");
-  if (abBase) {
-    var abLift = $("#ab-lift");
-    var abRun = function () {
-      var p1 = +abBase.value, d = +abLift.value, p2 = Math.min(0.99, p1 + d);
-      $("#ab-base-out").textContent = Math.round(p1 * 100) + "%";
-      $("#ab-lift-out").textContent = "+" + Math.round(d * 100) + " points";
-      var n = Math.ceil(Math.pow(1.96 + 0.8416, 2) * (p1 * (1 - p1) + p2 * (1 - p2)) / (d * d));
-      $("#ab-n").textContent = fmt(n);
-      $("#ab-total").textContent = fmt(2 * n);
-      $("#ab-rule").textContent = fmt(Math.ceil(16 * p1 * (1 - p1) / (d * d)));
-    };
-    abBase.addEventListener("input", abRun); abLift.addEventListener("input", abRun); abRun();
-  }
-
   /* ---------- A/B design card (saved in this browser only) ---------- */
   var card = $("#design-card");
   if (card) {

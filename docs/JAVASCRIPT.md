@@ -101,17 +101,6 @@ The RCT page uses this link for its worked example.
 
 `.tip` holds a `.tip-btn` button and a `.tip-text` element with `role="tooltip"`, linked by `aria-describedby`. The text shows on hover and on focus (CSS). Pressing Escape while the button has focus closes it (`main.js`).
 
-### A/B sample size (ab-test.html)
-
-| ID | Role |
-| --- | --- |
-| `#ab-base`, `#ab-base-out` | Current rate (A) |
-| `#ab-lift`, `#ab-lift-out` | Change worth detecting, in percentage points |
-| `#ab-n`, `#ab-total` | Students per arm and in total |
-| `#ab-rule` | The quick "16 × p(1 − p) ÷ d²" rule for comparison |
-
-Uses the standard two-proportion formula at 80% power and 5% two-sided significance.
-
 ### Indicator tiers (ab-test.html)
 
 `#tier-buttons button[data-tier]` switches the table in `#tier-box`. The text for each tier is in the `TIERS` object inside the script. Edit it there. An empty example hides the "Taleemabad example" row.
