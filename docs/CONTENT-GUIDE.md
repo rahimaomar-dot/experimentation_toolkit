@@ -9,7 +9,7 @@ The toolkit is read by field staff, programme teams, analysts and partners. Keep
 - Short sentences and everyday words. Explain a technical word the first time it appears, with a school example.
 - No em dashes. Use a full stop, a comma or a colon.
 - No "it is not X, it is Y" sentences, no inflated words, no closing summaries that repeat the section.
-- Use Taleemabad examples where you can: Rumi, Slash Vid, EGRA, EGMA, ASER, cluster coordinators.
+- Use Taleemabad examples where you can: Rumi, EGRA, EGMA, ASER, cluster coordinators.
 - Back every rule with a source. Put a short citation after the sentence, for example `<span class="cite">(Bloom, 1995)</span>`, and make sure the full reference is on `references.html`.
 
 ## Where the content lives

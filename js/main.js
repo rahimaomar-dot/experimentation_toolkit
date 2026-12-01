@@ -167,16 +167,16 @@
   /* ---------- A/B design card (saved in this browser only) ---------- */
   var card = $("#design-card");
   if (card) {
-    var saved = store.get("tk-card") || {};
+    var saved = store.get("tk-card-v2") || {};
     var fields = $$("input, select", card);
     fields.forEach(function (f) { if (saved[f.id] !== undefined) f.value = saved[f.id]; f.addEventListener("input", cardRun); f.addEventListener("change", cardRun); });
     card.addEventListener("submit", function (e) { e.preventDefault(); });
     var reset = $("#card-reset");
-    if (reset) reset.addEventListener("click", function () { store.set("tk-card", {}); fields.forEach(function (f) { f.value = f.defaultValue || (f.tagName === "SELECT" ? f.options[0].value : ""); }); cardRun(); });
+    if (reset) reset.addEventListener("click", function () { store.set("tk-card-v2", {}); fields.forEach(function (f) { f.value = f.defaultValue || (f.tagName === "SELECT" ? f.options[0].value : ""); }); cardRun(); });
     function cardRun() {
       var o = {}, done = 0;
       fields.forEach(function (f) { o[f.id] = f.value; if (f.value.trim()) done++; });
-      store.set("tk-card", o);
+      store.set("tk-card-v2", o);
       $("#card-progress").textContent = done + " of " + fields.length + " fields filled. " + (done === fields.length ? "Ready to randomise." : "Fill every field before you randomise.");
     }
     cardRun();
@@ -188,7 +188,7 @@
     var TIERS = {
       gold: ["Gold", "Learning outcome closest to impact", "EGRA, EGMA or ASER score at baseline and endline", "Measures learning directly", "Slower, and needs a test round"],
       silver: ["Silver", "Mid-term change in practice or behaviour", "Teacher's classroom practice score from an observation; share of lessons taught with the lesson plan", "Closer to learning than usage", "Noisier, and needs trained observers"],
-      bronze: ["Bronze", "Outputs and short-term use", "App logins, Slash Vid videos opened, quizzes completed", "Real time, free, and covers everyone", "Measures use, not learning"]
+      bronze: ["Bronze", "Outputs and short-term use", "App logins, videos opened, quizzes completed", "Real time, free, and covers everyone", "Measures use, not learning"]
     };
     var showTier = function (k) {
       var d = TIERS[k];

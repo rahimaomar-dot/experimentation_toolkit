@@ -39,10 +39,12 @@
 </ul>
 
 <h2>Two kinds of tweak</h2>
+<p>An A/B test changes one thing about a programme that already runs. That change does one of two jobs: it <strong>reduces the cost</strong> of delivering the programme while keeping results the same, or it <strong>raises results</strong>, making the programme more productive, for little or no extra cost. Decide which one before the test starts, because it sets what counts as success. <span class="cite">(Angrist et al., 2024)</span></p>
 <ul>
-<li><strong>Cost-reducing:</strong> remove or simplify something and check that results hold. Example: phone mentoring for teachers in place of in-person visits.</li>
-<li><strong>Effectiveness-enhancing:</strong> add something cheap and check that results improve. Example: weekly reminders to parents to watch Slash Vid videos with their child.</li>
+<li><strong>Cost-reducing:</strong> remove, simplify or automate something, then check that results hold. Example: phone mentoring for teachers in place of in-person visits. Success means results are no worse, so agree in advance how small a drop you would accept; showing "no worse" needs a large enough sample.</li>
+<li><strong>Effectiveness-enhancing:</strong> add something low-cost, then check that results improve. Example: weekly reminders to parents to watch the home-learning videos with their child. Size the test so its MDE is no bigger than the smallest gain worth acting on.</li>
 </ul>
+<p>Both aim at the same goal: more learning for each rupee spent. A tweak wins if it gives the same impact for less cost, more impact for the same cost, or a better cost per child who learns.</p>
 
 <h2>Golden, silver and bronze indicators</h2>
 <p>The outcome you track must be fast enough to see within the test and meaningful enough to guide the next decision. "Golden" means the best short-cycle decision measure, which is not always the most important long-term outcome. Place each indicator on the theory of change: the closer to learning, the higher its tier. <span class="cite">(Youth Impact, 2025)</span></p>
@@ -55,11 +57,11 @@
 <p>Choose the highest tier you can measure well inside the test window. When you use bronze, say so plainly in the write-up.</p>
 
 <h2>Fill in the design card</h2>
-<p class="dim">Every test starts with this one-page card, filled in before randomisation. The example values come from the Slash Vid proposal. Your answers are saved in this browser only.</p>
+<p class="dim">Every test starts with this one-page card, filled in before randomisation. The example values show a test on home-learning videos. Your answers are saved in this browser only.</p>
 <form class="panel form" id="design-card" autocomplete="off">
-<div class="field"><label for="card-q">Programme question</label><input id="card-q" value="Do weekly reminders to parents raise Slash Vid quiz completion?"></div>
-<div class="field"><label for="card-a">A: status quo</label><input id="card-a" value="Standard Slash Vid"></div>
-<div class="field"><label for="card-b">B: tweak</label><input id="card-b" value="Slash Vid plus weekly reminders to parents"></div>
+<div class="field"><label for="card-q">Programme question</label><input id="card-q" value="Do weekly reminders to parents raise completion of home-learning quizzes?"></div>
+<div class="field"><label for="card-a">A: status quo</label><input id="card-a" value="Home-learning videos as they are now"></div>
+<div class="field"><label for="card-b">B: tweak</label><input id="card-b" value="Home-learning videos plus weekly reminders to parents"></div>
 <div class="field"><label for="card-type">Type of test</label><select id="card-type"><option>Effectiveness-enhancing (add something)</option><option>Cost-reducing (remove or simplify)</option></select></div>
 <div class="field"><label for="card-outcome">Outcome and tier</label><input id="card-outcome" value="Quiz completion (bronze); ASER at endline (gold)"></div>
 <div class="field"><label for="card-unit">Unit of randomisation</label><select id="card-unit"><option>Student</option><option>Teacher</option><option>Classroom</option><option>School</option></select></div>
