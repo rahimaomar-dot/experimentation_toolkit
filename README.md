@@ -25,6 +25,7 @@ The site deploys to Vercel as-is. Step-by-step instructions: [docs/DEPLOY-VERCEL
 ```
 .
 ├── index.html            Home: what studies are, why they matter, list of study types
+├── before-you-dive.html  Before any study: is the question worth it, monitoring, defining success
 ├── dictionary.html       Plain-language definitions (MDE, ICC, power, SD, ...)
 ├── ab-test.html          Study page 1: Mini A/B test (indicator tiers, design card)
 ├── retrospective.html    Study page 2

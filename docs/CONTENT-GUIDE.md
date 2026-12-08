@@ -89,6 +89,7 @@ Current backgrounds:
 | Dictionary | dictionary.webp | Rising bubbles (drawn for the site in the same style) |
 | Tools | tools.webp | Layered currents (drawn for the site) |
 | References | references.webp | Light rays, sea grass and sand (drawn for the site) |
+| Before You Dive | plan.webp | Jellyfish (drawn for the site) |
 
 ## Numbers that must stay consistent
 

@@ -53,6 +53,7 @@ Each page has one accent. It is used for the active nav state, link hover, the s
 | Protocols | `--accent-protocols` | `#c0e1f8` | 10.9 : 1 |
 | Tools | `--accent-tools` | `#b0d3f2` | 9.5 : 1 |
 | References | `--accent-references` | `#9fc0ea` | 7.9 : 1 |
+| Before You Dive | `--accent-plan` | `#b8dcf6` | above 10 : 1 |
 
 The study accents step from light to deeper blue along the palette, in the same order as the studies (quickest to longest). The mapping happens in rules like:
 
@@ -68,7 +69,7 @@ Every page has a full-page ocean background. Nothing about it is in the HTML; it
 
 | Token | Value | Meaning |
 | --- | --- | --- |
-| `--page-bg-<page>` | `url("../assets/bg/<page>.webp")` | One per page: home, dictionary, ab, retrospective, qualitative, pre-pilot, full-pilot, phase-in, rct, protocols, tools, references |
+| `--page-bg-<page>` | `url("../assets/bg/<page>.webp")` | One per page: home, plan, dictionary, ab, retrospective, qualitative, pre-pilot, full-pilot, phase-in, rct, protocols, tools, references |
 | `--page-bg` | set per page | The artwork in use. Defaults to the home artwork (used by 404). |
 | `--page-bg-position` | `center bottom` | Where the artwork is anchored on tall screens |
 | `--page-bg-ratio` | 0.707 | Width divided by height of the artwork (A4 portrait). Sets its width on wide screens. |
@@ -193,6 +194,12 @@ The soft glow that follows the mouse is a separate element (`.cursor-glow`) adde
 | `.choices` | Answer buttons in the study chooser | Tools |
 | `.search`, `.az`, `.terms`, `.term` | Dictionary search, jump links, entries | Dictionary, references |
 | `.refs` | Reference list | Study pages, references |
+| `.steps-index` | Numbered jump links to the page's steps | Before You Dive |
+| `.compare`, `.compare-card--weak`, `--strong` | Side-by-side comparison of two examples | Before You Dive |
+| `.gate` | Numbered list of tests, each with a short explanation | Before You Dive |
+| `.chain`, `.chain-link`, `.chain-arrow`, `.chain-n` | Three linked boxes with arrows (vertical on phones) | Before You Dive |
+| `.flow` | Numbered steps joined by a line; the last step is filled | Before You Dive |
+| `.checklist-plain` | Bulleted list with accent dots and dividers | Before You Dive |
 | `.pager`, `.pager .next` | Previous and next page links | Study pages, protocols |
 | `.site-footer`, `.foot-title` | Dark navy footer and its title | Every page |
 | `.cursor-glow` | Pointer-following glow (added by JS) | Every page |

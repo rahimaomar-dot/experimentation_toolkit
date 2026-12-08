@@ -1,6 +1,6 @@
 # Architecture
 
-The site is 13 hand-editable HTML files that share one stylesheet and one main script (the tools page also loads `js/crt-math.js`). There is no templating engine, so shared parts (header, study rail, footer) are copied into each file. HTML comments mark where they start and end.
+The site is 14 hand-editable HTML files that share one stylesheet and one main script (the tools page also loads `js/crt-math.js`). There is no templating engine, so shared parts (header, study rail, footer) are copied into each file. HTML comments mark where they start and end.
 
 ## Why separate pages, not a single-page app
 
@@ -60,6 +60,7 @@ Both layers are `position: fixed`, so the artwork stays in place while the text 
 | File | `data-page` | Nav item marked current | Study rail | Background |
 | --- | --- | --- | --- | --- |
 | index.html | `home` | Home | no | assets/bg/home.webp |
+| before-you-dive.html | `plan` | Before You Dive | no | assets/bg/plan.webp |
 | dictionary.html | `dictionary` | Dictionary | no | assets/bg/dictionary.webp |
 | ab-test.html | `ab` | Studies | yes | assets/bg/ab.webp |
 | retrospective.html | `retrospective` | Studies | yes | assets/bg/retrospective.webp |
@@ -91,7 +92,7 @@ Checklist:
 
 1. Make the change in one file and check it in the browser.
 2. Replace the same block in every other `.html` file.
-3. Search for the text you changed to confirm it appears the expected number of times (13 for header and footer, 7 for the study rail).
+3. Search for the text you changed to confirm it appears the expected number of times (14 for header and footer, 7 for the study rail).
 4. Re-check `aria-current` on two or three pages.
 
 ## Adding a new study page
@@ -106,7 +107,7 @@ Checklist:
 
 ## Adding a non-study page
 
-Same as above, but skip the study rail. If the page needs a main nav item, add it to the header in all 13 files.
+Same as above, but skip the study rail. If the page needs a main nav item, add it to the header in all 14 files.
 
 ## URLs and routing
 

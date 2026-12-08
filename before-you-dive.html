@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before You Dive | Experimentation Toolkit</title>
+<meta name="description" content="Before any study: check the question is worth it, monitor engagement early, and define success in advance.">
+<meta name="theme-color" content="#0d225f">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+</head>
+<body data-page="plan">
+<!-- SHARED BLOCK: skip link + header. Identical on every page except aria-current on the active nav link. See docs/ARCHITECTURE.md -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">Experimentation <span>Toolkit</span></a>
+    <nav class="site-nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="before-you-dive.html" aria-current="page">Before You Dive</a></li><li><a href="index.html#studies">Studies</a></li><li><a href="dictionary.html">Dictionary</a></li><li><a href="protocols.html">Protocols</a></li><li><a href="tools.html">Tools</a></li><li><a href="references.html">References</a></li></ul></nav>
+  </div>
+</header>
+<!-- END SHARED BLOCK: header -->
+
+<!-- PAGE CONTENT: unique to this page -->
+<main id="main" class="wrap">
+<div class="prose reading">
+<p class="eyebrow">Start here</p>
+<h1>Before You Dive</h1>
+<p class="lede">Three steps come before any study. Check that the question is worth it. Plan how you will watch the study while it runs. Write down what success means before day one.</p>
+<ol class="steps-index">
+<li><a href="#question"><span class="n">1</span>Is your question worth a study?</a></li>
+<li><a href="#monitor"><span class="n">2</span>Watch the study while it runs</a></li>
+<li><a href="#success"><span class="n">3</span>Define success before you start</a></li>
+</ol>
+
+<h2 id="question">Step 1: Is your question worth a study?</h2>
+<p>Every study starts with a research question. But a study is expensive. It takes money, staff time and months of teachers' and children's attention. That time could go to something else. This is the <strong>opportunity cost</strong>. Not every question deserves a full study.</p>
+
+<h3>Make the question specific</h3>
+<div class="compare">
+<div class="compare-card compare-card--weak"><p class="k"><span class="chip chip--bad">Too vague</span></p><p>"Does parent engagement help?"</p></div>
+<div class="compare-card compare-card--strong"><p class="k"><span class="chip chip--good">Ready to test</span></p><p>"Do weekly phone reminders to parents raise Grade 3 reading scores within 12 weeks?"</p></div>
+</div>
+<p>A good question names <strong>who</strong> (Grade 3 children), <strong>what changes</strong> (weekly reminders), <strong>which outcome</strong> (reading scores) and <strong>by when</strong> (12 weeks).</p>
+
+<h3>Five tests before you commit</h3>
+<p>Run the question through these five tests, in order. If it fails one, stop and fix that first.</p>
+<ol class="gate">
+<li><strong>Is the answer still unknown?</strong>
+<span>Check what is already known: past studies, reviews, your own data. If strong evidence already answers it, use that evidence. A study only makes sense when informed people are genuinely unsure which option is better. <span class="cite">(Freedman, 1987; Evans and Popova, 2016)</span></span></li>
+<li><strong>Will the answer change a decision?</strong>
+<span>Name the decision and who will make it: scale up, change, or drop the programme. If you would do the same thing whatever the result, do not run the study. <span class="cite">(Kohavi, Tang and Xu, 2020)</span></span></li>
+<li><strong>Can you measure the outcome well, in time?</strong>
+<span>You need a trusted measure that moves within the study period. If you cannot measure it yet, fix the measure first. See the <a href="ab-test.html">gold, silver and bronze indicators</a>.</span></li>
+<li><strong>Are there enough schools and students?</strong>
+<span>Use the <a href="tools.html#calculator">calculator</a>. If you cannot reach enough schools to detect the smallest effect that matters, the study will probably end with no clear answer. <span class="cite">(Spybrook and Raudenbush, 2009)</span></span></li>
+<li><strong>Is it ready and fair?</strong>
+<span>The programme should already run smoothly in a few schools. Nobody should lose something they are entitled to. If everyone must get it in the end, use a <a href="phase-in.html">phase-in study</a>. <span class="cite">(Glennerster and Powers, 2016)</span></span></li>
+</ol>
+<p class="note">Passed all five? The question is ready. Choose the study type on the <a href="index.html#studies">Studies list</a> or use the <a href="tools.html#chooser">study chooser</a>.</p>
+
+<h3>When not to run an experiment</h3>
+<ul>
+<li>The answer already exists in good studies.</li>
+<li>The decision has already been made, whatever the result.</li>
+<li>The programme still changes every week. Run a <a href="pre-pilot.html">pre-pilot</a> first.</li>
+<li>There are too few schools to detect an effect worth acting on.</li>
+<li>Holding the programme back would harm children, and there is no fair way to take turns.</li>
+<li>A cheaper method can answer it: data you already have (<a href="retrospective.html">retrospective analysis</a>) or talking to people (<a href="qualitative.html">qualitative study</a>).</li>
+</ul>
+
+<h2 id="monitor">Step 2: Watch the study while it runs</h2>
+<p>Do not wait until the end to find out a study failed. Some failures show up early. Catching them can save months.</p>
+
+<h3>The three links of every experiment</h3>
+<div class="chain" role="list" aria-label="The three links of an experiment">
+<div class="chain-link" role="listitem"><span class="chain-n">1</span><strong>Design and randomise</strong><span>Fair, balanced arms. Each school in its right arm.</span></div>
+<div class="chain-arrow" aria-hidden="true"></div>
+<div class="chain-link" role="listitem"><span class="chain-n">2</span><strong>People engage</strong><span>Teachers, children or parents actually use the programme.</span></div>
+<div class="chain-arrow" aria-hidden="true"></div>
+<div class="chain-link" role="listitem"><span class="chain-n">3</span><strong>Outcome changes</strong><span>Learning or behaviour improves.</span></div>
+</div>
+<p>An outcome can only change if the first two links hold. If nobody uses the programme, it cannot work. <span class="cite">(Moore et al., 2015; Carroll et al., 2007)</span></p>
+
+<h3>Check links 1 and 2 early</h3>
+<p>From about week 2 or 3, look at links 1 and 2 using usage data. Do not judge link 3 early.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Early health check"><table>
+<thead><tr><th scope="col">Link</th><th scope="col">What to check</th><th scope="col">Warning sign</th><th scope="col">What to do</th></tr></thead>
+<tbody>
+<tr><th scope="row">1. Design and randomisation</th><td>Arm sizes, region mix, who receives what</td><td>A 50/50 plan that came out 58/42. One region mostly in one arm. Control schools using the programme.</td><td>Fix assignment or leaks before going further. See <a href="protocols.html#balance">Balancing arms</a> and <a href="protocols.html#clean">Keeping arms clean</a>. <span class="cite">(Fabijan et al., 2019)</span></td></tr>
+<tr><th scope="row">2. Engagement</th><td>Logins, sessions, attendance in the treatment arm</td><td>Use below the floor you set in advance, for example fewer than half of treatment teachers active.</td><td>Find out why, then fix it (see the steps below).</td></tr>
+<tr><th scope="row">3. Outcome</th><td>Only at the planned midline and endline</td><td>Not judged early</td><td>Do not stop or claim success from an early look at outcomes. Early peeks exaggerate effects. <span class="cite">(Johari et al., 2017; Bassler et al., 2010)</span></td></tr>
+</tbody></table></div>
+
+<h3>Why engagement matters so much</h3>
+<p>If only some of the treatment group use the programme, the effect you can measure shrinks. You then need far more students to see it. <span class="cite">(Duflo, Glennerster and Kremer, 2007; Imbens and Angrist, 1994)</span></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Engagement and sample size"><table>
+<thead><tr><th scope="col">Share of the treatment group who use the programme</th><th scope="col" class="num">Measured effect, as a share of the effect on users</th><th scope="col" class="num">Sample needed, compared with full use</th></tr></thead>
+<tbody>
+<tr><th scope="row">100%</th><td class="num">100%</td><td class="num">no extra</td></tr>
+<tr><th scope="row">70%</th><td class="num">70%</td><td class="num">about 2 times</td></tr>
+<tr><th scope="row">50%</th><td class="num">50%</td><td class="num">4 times</td></tr>
+<tr><th scope="row">30%</th><td class="num">30%</td><td class="num">about 11 times</td></tr>
+</tbody></table></div>
+<p class="small dim">Assumes the control group does not use the programme. Sample needed grows with one divided by the usage share, squared.</p>
+
+<h3>When engagement is low: what to do</h3>
+<ol class="flow">
+<li><strong>Spot it.</strong> In week 2 or 3, usage in the treatment arm is below your floor.</li>
+<li><strong>Find the cause.</strong> Talk to 5 to 10 teachers or parents. Is it access (no phone, no data), awareness (they do not know about it), effort (it takes too long) or fit (it does not help them)?</li>
+<li><strong>Fix it.</strong> Change how the programme reaches people: training, reminders, simpler steps, support visits. Write the change and its date in the change log.</li>
+<li><strong>Check again.</strong> Look at usage two weeks later.</li>
+<li><strong>Still too low? Stop.</strong> End the study, write up what you learned, and save the time and money.</li>
+</ol>
+<p>If the problem is in link 1 (wrong or unbalanced samples), it cannot be fixed by more engagement. Go back to <a href="protocols.html#balance">how to sample and balance arms</a>.</p>
+<p class="note">Write your stopping rules before the study starts: the usage floor, when you will check, and what you will do. Clear green, amber and red rules make the decision fair and quick. <span class="cite">(Avery et al., 2017; DeMets and Lan, 1994)</span></p>
+
+<h2 id="success">Step 3: Define success before you start</h2>
+<p>Decide what success looks like <strong>before</strong> the study begins. If you choose after seeing the data, it is easy to find "success" in random noise. <span class="cite">(Simmons, Nelson and Simonsohn, 2011)</span></p>
+
+<h3>Write these down before day one</h3>
+<ul class="checklist-plain">
+<li><strong>One main outcome</strong> and how it is measured. Example: Grade 3 reading score on ASER, at endline.</li>
+<li><strong>When</strong> it is measured: baseline, midline, endline dates.</li>
+<li><strong>The success threshold:</strong> the smallest gain that would make you scale up.</li>
+<li><strong>Guardrails:</strong> things that must not get worse, such as teacher workload or attendance.</li>
+<li><strong>The engagement floor</strong> and stopping rules from Step 2.</li>
+<li><strong>The analysis plan:</strong> which groups you compare, which baseline data you adjust for, which subgroups you will look at, and how you will handle missing data.</li>
+</ul>
+<p>Share this plan with the programme, field and data teams, and save it with a date. <span class="cite">(Olken, 2015; Banerjee et al., 2020)</span></p>
+
+<h3>A success rubric</h3>
+<p>Agree in advance what each result will mean and what you will do. The numbers below are an example only. Set your own with the <a href="tools.html#calculator">calculator</a>.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Example success rubric"><table>
+<thead><tr><th scope="col">Result</th><th scope="col">Example threshold</th><th scope="col">What we do</th></tr></thead>
+<tbody>
+<tr><td><span class="chip chip--good">Success</span></td><td>Reading gain of 0.15 SD or more, clearly above zero, and at least 60% of treatment teachers active</td><td>Plan to scale up</td></tr>
+<tr><td><span class="chip chip--warn">Promising</span></td><td>Gain above zero but below 0.15 SD, or the result is unclear</td><td>Improve the programme and test again</td></tr>
+<tr><td><span class="chip chip--bad">No effect</span></td><td>Gain close to zero</td><td>Do not scale. Record and share the result.</td></tr>
+<tr><td><span class="chip chip--bad">Harm</span></td><td>Scores fall, or a guardrail gets worse</td><td>Stop and review</td></tr>
+</tbody></table></div>
+<p>Report every result, including the ones that show no effect. <span class="cite">(Kohavi, Tang and Xu, 2020; Anderson, 2008)</span></p>
+
+<p class="row" style="margin-top:2rem"><a class="btn btn--primary" href="index.html#studies">Choose your study</a><a class="btn" href="protocols.html">Read the protocols</a></p>
+<h2>Sources for this page</h2><ul class="refs"><li>Freedman, B. (1987). Equipoise and the ethics of clinical research. <em>New England Journal of Medicine</em>, 317(3), 141&ndash;145. <a href="https://doi.org/10.1056/NEJM198707163170304" rel="noopener">doi.org/10.1056/NEJM198707163170304</a></li><li>Evans, D. K., and Popova, A. (2016). What really works to improve learning in developing countries? <em>The World Bank Research Observer</em>. <a href="https://doi.org/10.1093/wbro/lkw004" rel="noopener">doi.org/10.1093/wbro/lkw004</a></li><li>Kohavi, R., Tang, D., and Xu, Y. (2020). <em>Trustworthy Online Controlled Experiments</em>. Cambridge University Press. <a href="https://doi.org/10.1017/9781108653985" rel="noopener">doi.org/10.1017/9781108653985</a></li><li>Spybrook, J., and Raudenbush, S. W. (2009). An examination of the precision and technical accuracy of the first wave of group-randomized trials funded by IES. <em>Educational Evaluation and Policy Analysis</em>. <a href="https://doi.org/10.3102/0162373709339524" rel="noopener">doi.org/10.3102/0162373709339524</a></li><li>Glennerster, R., and Powers, S. (2016). Balancing risk and benefit. <em>The Oxford Handbook of Professional Economic Ethics</em>. <a href="https://doi.org/10.1093/oxfordhb/9780199766635.013.017" rel="noopener">doi.org/10.1093/oxfordhb/9780199766635.013.017</a></li><li>Moore, G. F., et al. (2015). Process evaluation of complex interventions. <em>BMJ</em>. <a href="https://doi.org/10.1136/bmj.h1258" rel="noopener">doi.org/10.1136/bmj.h1258</a></li><li>Carroll, C., et al. (2007). A conceptual framework for implementation fidelity. <em>Implementation Science</em>. <a href="https://doi.org/10.1186/1748-5908-2-40" rel="noopener">doi.org/10.1186/1748-5908-2-40</a></li><li>Fabijan, A., et al. (2019). Diagnosing sample ratio mismatch in online controlled experiments. <em>KDD 2019</em>. <a href="https://doi.org/10.1145/3292500.3330722" rel="noopener">doi.org/10.1145/3292500.3330722</a></li><li>Johari, R., et al. (2017). Peeking at A/B tests. <em>KDD 2017</em>. <a href="https://doi.org/10.1145/3097983.3097992" rel="noopener">doi.org/10.1145/3097983.3097992</a></li><li>Bassler, D., et al. (2010). Stopping randomized trials early for benefit and estimation of treatment effects. <em>JAMA</em>, 303(12), 1180&ndash;1187. <a href="https://doi.org/10.1001/jama.2010.310" rel="noopener">doi.org/10.1001/jama.2010.310</a></li><li>Duflo, E., Glennerster, R., and Kremer, M. (2007). Using randomization in development economics research: A toolkit. <em>Handbook of Development Economics</em>. <a href="https://doi.org/10.1016/S1573-4471(07)04061-2" rel="noopener">doi.org/10.1016/S1573-4471(07)04061-2</a></li><li>Imbens, G. W., and Angrist, J. D. (1994). Identification and estimation of local average treatment effects. <em>Econometrica</em>, 62(2), 467&ndash;475. <a href="https://doi.org/10.2307/2951620" rel="noopener">doi.org/10.2307/2951620</a></li><li>Avery, K. N. L., et al. (2017). Informing efficient randomised controlled trials: progression criteria for internal pilot studies. <em>BMJ Open</em>, 7(2), e013537. <a href="https://doi.org/10.1136/bmjopen-2016-013537" rel="noopener">doi.org/10.1136/bmjopen-2016-013537</a></li><li>DeMets, D. L., and Lan, K. K. G. (1994). Interim analysis: The alpha spending function approach. <em>Statistics in Medicine</em>, 13(13&ndash;14), 1341&ndash;1352. <a href="https://doi.org/10.1002/sim.4780131308" rel="noopener">doi.org/10.1002/sim.4780131308</a></li><li>Simmons, J. P., Nelson, L. D., and Simonsohn, U. (2011). False-positive psychology. <em>Psychological Science</em>. <a href="https://doi.org/10.1177/0956797611417632" rel="noopener">doi.org/10.1177/0956797611417632</a></li><li>Olken, B. A. (2015). Promises and perils of pre-analysis plans. <em>Journal of Economic Perspectives</em>. <a href="https://doi.org/10.1257/jep.29.3.61" rel="noopener">doi.org/10.1257/jep.29.3.61</a></li><li>Banerjee, A., Duflo, E., Finkelstein, A., Katz, L. F., Olken, B. A., and Sautmann, A. (2020). In praise of moderation: Suggestions for the scope and use of pre-analysis plans for RCTs in economics. NBER Working Paper 26993. <a href="https://doi.org/10.3386/w26993" rel="noopener">doi.org/10.3386/w26993</a></li><li>Anderson, M. L. (2008). Multiple inference and gender differences in the effects of early intervention. <em>Journal of the American Statistical Association</em>. <a href="https://doi.org/10.1198/016214508000000841" rel="noopener">doi.org/10.1198/016214508000000841</a></li></ul><nav class="pager" aria-label="Previous and next"><a href="index.html">Previous<span>Home</span></a><a class="next" href="index.html#studies">Next<span>Choose a study</span></a></nav></div>
+</main>
+<!-- END PAGE CONTENT -->
+<!-- SHARED BLOCK: footer. Identical on every page. -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <p class="foot-title">Experimentation Toolkit</p>
+      <p>A step-by-step guide for anyone starting a study at Taleemabad. Every rule is backed by published research; see <a href="references.html">References</a>.</p>
+    </div>
+    <p><a href="dictionary.html">Dictionary</a> &middot; <a href="protocols.html">Protocols</a> &middot; <a href="tools.html">Tools</a></p>
+  </div>
+</footer>
+<!-- END SHARED BLOCK: footer -->
+</body>
+</html>
